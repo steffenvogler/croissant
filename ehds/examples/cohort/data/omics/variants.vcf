@@ -1,0 +1,9 @@
+##fileformat=VCFv4.2
+##source=croissant-ehds synthetic generator
+##reference=GRCh38
+##INFO=<ID=GENE,Number=1,Type=String,Description="HGNC gene symbol">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	P0001-spec1	P0003-spec1	P0005-spec1	P0007-spec1	P0009-spec1	P0011-spec1
+chr7	55191822	.	T	G	.	PASS	GENE=EGFR	GT	0/1	0/0	0/0	0/1	0/0	0/0
+chr12	25245351	.	C	A	.	PASS	GENE=KRAS	GT	0/0	0/1	0/0	0/0	0/1	0/0
+chr17	7675088	.	C	T	.	PASS	GENE=TP53	GT	0/0	0/0	0/1	0/1	0/1	0/1

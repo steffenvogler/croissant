@@ -1,0 +1,13 @@
+person_id,gender_concept_id,year_of_birth,month_of_birth,day_of_birth,race_concept_id,ethnicity_concept_id,person_source_value,gender_source_value
+1,8532,1992,9,22,0,0,P0001,female
+2,8532,1984,5,13,0,0,P0002,female
+3,8507,1969,4,11,0,0,P0003,male
+4,8532,1988,5,25,0,0,P0004,female
+5,8507,1988,3,24,0,0,P0005,male
+6,8507,1942,1,18,0,0,P0006,male
+7,8532,1948,9,10,0,0,P0007,female
+8,8532,1977,11,22,0,0,P0008,female
+9,8507,1986,10,15,0,0,P0009,male
+10,8532,1943,9,14,0,0,P0010,female
+11,8532,1978,6,11,0,0,P0011,female
+12,8532,1958,11,27,0,0,P0012,female

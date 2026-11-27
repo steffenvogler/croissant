@@ -1,0 +1,1388 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix cv: <http://data.europa.eu/m8g/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcatap: <http://data.europa.eu/r5r/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix dpvpd: <https://w3id.org/dpv/dpv-pd#> .
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix healthdcatap: <http://healthdataportal.eu/ns/health#> .
+@prefix ns1: <http://mlcommons.org/croissant/> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC> a dct:RightsStatement .
+
+<http://publications.europa.eu/resource/authority/country/BEL> a dct:Location .
+
+<http://publications.europa.eu/resource/authority/country/DEU> a dct:Location .
+
+<http://publications.europa.eu/resource/authority/country/ESP> a dct:Location .
+
+<http://publications.europa.eu/resource/authority/country/FRA> a dct:Location .
+
+<http://publications.europa.eu/resource/authority/country/ITA> a dct:Location .
+
+<http://publications.europa.eu/resource/authority/country/NLD> a dct:Location .
+
+<http://publications.europa.eu/resource/authority/file-type/VCF> a dct:MediaTypeOrExtent .
+
+<http://publications.europa.eu/resource/authority/language/ENG> a dct:LinguisticSystem .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_instances> a csvw:Table ;
+    dct:description "One record per DICOM file. Keys are taken from the folder layout because mlcroissant cannot read DICOM header attributes; `file` matches `dicom_manifest/file`, which carries those attributes."@en ;
+    dct:title "dicom_instances"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/dicom_instances/file>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_instances/instance_number>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_instances/patient_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_instances/pixels>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_instances/study_id> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_instances/file> a csvw:Column ;
+    dct:description "Path of the instance below data/dicom."@en ;
+    csvw:datatype "string" ;
+    csvw:name "file" ;
+    csvw:title "file"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_instances/instance_number> a csvw:Column ;
+    dct:description "Position of the instance within its series (file name)."@en ;
+    csvw:datatype "integer" ;
+    csvw:name "instance_number" ;
+    csvw:title "instance number"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_instances/patient_id> a csvw:Column ;
+    dct:description "Patient who was imaged (first folder level)."@en ;
+    csvw:datatype "string" ;
+    csvw:name "patient_id" ;
+    csvw:propertyUrl schema:Patient ;
+    csvw:title "patient id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_instances/pixels> a csvw:Column ;
+    dct:description "Stored pixel values (not rescaled to Hounsfield units)."@en ;
+    csvw:datatype "json" ;
+    csvw:name "pixels" ;
+    csvw:title "pixels"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_instances/study_id> a csvw:Column ;
+    dct:description "Identifier of the FHIR ImagingStudy (second folder level)."@en ;
+    csvw:datatype "string" ;
+    csvw:name "study_id" ;
+    csvw:title "study id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest> a csvw:Table ;
+    dct:description "One record per DICOM instance, read from the sidecar table."@en ;
+    dct:title "dicom_manifest"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/file>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/instance_number>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/modality>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/patient_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/pixel_spacing_mm>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/rescale_intercept>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/rescale_slope>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/series_instance_uid>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/slice_location_mm>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/sop_instance_uid>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/study_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/study_instance_uid> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/file> a csvw:Column ;
+    dct:description "Path of the instance below data/dicom."@en ;
+    csvw:datatype "string" ;
+    csvw:name "file" ;
+    csvw:title "file"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/instance_number> a csvw:Column ;
+    dct:description "Position of the instance within its series."@en ;
+    csvw:datatype "integer" ;
+    csvw:name "instance_number" ;
+    csvw:title "instance number"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/modality> a csvw:Column ;
+    dct:description "DICOM Modality."@en ;
+    csvw:datatype "string" ;
+    csvw:name "modality" ;
+    csvw:title "modality"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/patient_id> a csvw:Column ;
+    dct:description "Patient who was imaged (DICOM PatientID)."@en ;
+    csvw:datatype "string" ;
+    csvw:name "patient_id" ;
+    csvw:propertyUrl schema:Patient ;
+    csvw:title "patient id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/pixel_spacing_mm> a csvw:Column ;
+    dct:description "In-plane pixel spacing."@en ;
+    csvw:datatype "double" ;
+    csvw:name "pixel_spacing_mm" ;
+    csvw:title "pixel spacing mm"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/rescale_intercept> a csvw:Column ;
+    dct:description "Intercept b of HU = m * stored value + b."@en ;
+    csvw:datatype "double" ;
+    csvw:name "rescale_intercept" ;
+    csvw:title "rescale intercept"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/rescale_slope> a csvw:Column ;
+    dct:description "Slope m of HU = m * stored value + b."@en ;
+    csvw:datatype "double" ;
+    csvw:name "rescale_slope" ;
+    csvw:title "rescale slope"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/series_instance_uid> a csvw:Column ;
+    dct:description "DICOM Series Instance UID."@en ;
+    csvw:datatype "string" ;
+    csvw:name "series_instance_uid" ;
+    csvw:title "series instance uid"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/slice_location_mm> a csvw:Column ;
+    dct:description "Slice location along the patient axis."@en ;
+    csvw:datatype "double" ;
+    csvw:name "slice_location_mm" ;
+    csvw:title "slice location mm"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/sop_instance_uid> a csvw:Column ;
+    dct:description "DICOM SOP Instance UID."@en ;
+    csvw:datatype "string" ;
+    csvw:name "sop_instance_uid" ;
+    csvw:title "sop instance uid"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/study_id> a csvw:Column ;
+    dct:description "Identifier of the FHIR ImagingStudy."@en ;
+    csvw:datatype "string" ;
+    csvw:name "study_id" ;
+    csvw:title "study id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest/study_instance_uid> a csvw:Column ;
+    dct:description "DICOM Study Instance UID."@en ;
+    csvw:datatype "string" ;
+    csvw:name "study_instance_uid" ;
+    csvw:title "study instance uid"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions> a csvw:Table ;
+    dct:description "One record per FHIR Condition (diagnosis)."@en ;
+    dct:title "fhir_conditions"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions/display>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions/encounter_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions/icd10_code>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions/id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions/onset>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions/patient_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions/snomed_code> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions/display> a csvw:Column ;
+    dct:description "Human-readable diagnosis."@en ;
+    csvw:datatype "string" ;
+    csvw:name "display" ;
+    csvw:propertyUrl <http://hl7.org/fhir/CodeableConcept.text> ;
+    csvw:title "display"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions/encounter_id> a csvw:Column ;
+    dct:description "Encounter at which the condition was recorded."@en ;
+    csvw:datatype "string" ;
+    csvw:name "encounter_id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Reference.reference> ;
+    csvw:title "encounter id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions/icd10_code> a csvw:Column ;
+    dct:description "Diagnosis as ICD-10 code (first coding)."@en ;
+    csvw:datatype "string" ;
+    csvw:name "icd10_code" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Condition.code> ;
+    csvw:title "icd10 code"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions/id> a csvw:Column ;
+    dct:description "Condition identifier."@en ;
+    csvw:datatype "string" ;
+    csvw:name "id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Condition.id> ;
+    csvw:title "id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions/onset> a csvw:Column ;
+    dct:description "Onset of the condition."@en ;
+    csvw:datatype "date" ;
+    csvw:name "onset" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Condition.onsetDateTime> ;
+    csvw:title "onset"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions/patient_id> a csvw:Column ;
+    dct:description "Patient the condition belongs to."@en ;
+    csvw:datatype "string" ;
+    csvw:name "patient_id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Reference.reference> ;
+    csvw:title "patient id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions/snomed_code> a csvw:Column ;
+    dct:description "Diagnosis as SNOMED CT code (second coding)."@en ;
+    csvw:datatype "string" ;
+    csvw:name "snomed_code" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Condition.code> ;
+    csvw:title "snomed code"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_diagnostic_reports> a csvw:Table ;
+    dct:description "One record per FHIR DiagnosticReport (imaging report)."@en ;
+    dct:title "fhir_diagnostic_reports"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/fhir_diagnostic_reports/conclusion>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_diagnostic_reports/effective>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_diagnostic_reports/id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_diagnostic_reports/imaging_study_ids>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_diagnostic_reports/patient_id> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_diagnostic_reports/conclusion> a csvw:Column ;
+    dct:description "Free-text conclusion of the report."@en ;
+    csvw:datatype "string" ;
+    csvw:name "conclusion" ;
+    csvw:propertyUrl <http://hl7.org/fhir/DiagnosticReport.conclusion> ;
+    csvw:title "conclusion"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_diagnostic_reports/effective> a csvw:Column ;
+    dct:description "Clinically relevant time of the report."@en ;
+    csvw:datatype "dateTime" ;
+    csvw:name "effective" ;
+    csvw:propertyUrl <http://hl7.org/fhir/DiagnosticReport.effectiveDateTime> ;
+    csvw:title "effective"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_diagnostic_reports/id> a csvw:Column ;
+    dct:description "DiagnosticReport identifier."@en ;
+    csvw:datatype "string" ;
+    csvw:name "id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/DiagnosticReport.id> ;
+    csvw:title "id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_diagnostic_reports/imaging_study_ids> a csvw:Column ;
+    dct:description "ImagingStudy resources the report describes."@en ;
+    csvw:datatype "json" ;
+    csvw:name "imaging_study_ids" ;
+    csvw:propertyUrl <http://hl7.org/fhir/DiagnosticReport.imagingStudy> ;
+    csvw:title "imaging study ids"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_diagnostic_reports/patient_id> a csvw:Column ;
+    dct:description "Patient the report is about."@en ;
+    csvw:datatype "string" ;
+    csvw:name "patient_id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Reference.reference> ;
+    csvw:title "patient id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_encounters> a csvw:Table ;
+    dct:description "One record per FHIR Encounter."@en ;
+    dct:title "fhir_encounters"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/fhir_encounters/class_code>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_encounters/id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_encounters/patient_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_encounters/period_end>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_encounters/period_start> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_encounters/class_code> a csvw:Column ;
+    dct:description "Encounter class (AMB ambulatory, IMP inpatient)."@en ;
+    csvw:datatype "string" ;
+    csvw:name "class_code" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Encounter.class> ;
+    csvw:title "class code"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_encounters/id> a csvw:Column ;
+    dct:description "Encounter identifier."@en ;
+    csvw:datatype "string" ;
+    csvw:name "id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Encounter.id> ;
+    csvw:title "id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_encounters/patient_id> a csvw:Column ;
+    dct:description "Patient the encounter belongs to."@en ;
+    csvw:datatype "string" ;
+    csvw:name "patient_id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Reference.reference> ;
+    csvw:title "patient id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_encounters/period_end> a csvw:Column ;
+    dct:description "End of the encounter."@en ;
+    csvw:datatype "dateTime" ;
+    csvw:name "period_end" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Period.end> ;
+    csvw:title "period end"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_encounters/period_start> a csvw:Column ;
+    dct:description "Start of the encounter."@en ;
+    csvw:datatype "dateTime" ;
+    csvw:name "period_start" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Period.start> ;
+    csvw:title "period start"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_imaging_studies> a csvw:Table ;
+    dct:description "One record per FHIR ImagingStudy. Series and instances are nested arrays in FHIR and are not unnested here; use `dicom_instances` for instance-level records."@en ;
+    dct:title "fhir_imaging_studies"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/fhir_imaging_studies/id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_imaging_studies/modalities>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_imaging_studies/number_of_instances>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_imaging_studies/patient_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_imaging_studies/started>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_imaging_studies/study_instance_uids> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_imaging_studies/id> a csvw:Column ;
+    dct:description "ImagingStudy identifier; also the study folder name below data/dicom."@en ;
+    csvw:datatype "string" ;
+    csvw:name "id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/ImagingStudy.id> ;
+    csvw:title "id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_imaging_studies/modalities> a csvw:Column ;
+    dct:description "Modalities as DICOM codes."@en ;
+    csvw:datatype "json" ;
+    csvw:name "modalities" ;
+    csvw:propertyUrl <http://hl7.org/fhir/ImagingStudy.modality> ;
+    csvw:title "modalities"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_imaging_studies/number_of_instances> a csvw:Column ;
+    dct:description "Number of DICOM instances in the study."@en ;
+    csvw:datatype "integer" ;
+    csvw:name "number_of_instances" ;
+    csvw:propertyUrl <http://hl7.org/fhir/ImagingStudy.numberOfInstances> ;
+    csvw:title "number of instances"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_imaging_studies/patient_id> a csvw:Column ;
+    dct:description "Patient who was imaged."@en ;
+    csvw:datatype "string" ;
+    csvw:name "patient_id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Reference.reference> ;
+    csvw:title "patient id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_imaging_studies/started> a csvw:Column ;
+    dct:description "When the study started."@en ;
+    csvw:datatype "dateTime" ;
+    csvw:name "started" ;
+    csvw:propertyUrl <http://hl7.org/fhir/ImagingStudy.started> ;
+    csvw:title "started"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_imaging_studies/study_instance_uids> a csvw:Column ;
+    dct:description "DICOM Study Instance UIDs; one per ImagingStudy.identifier."@en ;
+    csvw:datatype "json" ;
+    csvw:name "study_instance_uids" ;
+    csvw:propertyUrl <http://hl7.org/fhir/ImagingStudy.identifier> ;
+    csvw:title "study instance uids"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_medication_requests> a csvw:Table ;
+    dct:description "One record per FHIR MedicationRequest (prescription)."@en ;
+    dct:title "fhir_medication_requests"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/fhir_medication_requests/atc_code>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_medication_requests/authored_on>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_medication_requests/display>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_medication_requests/id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_medication_requests/patient_id> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_medication_requests/atc_code> a csvw:Column ;
+    dct:description "Prescribed substance as ATC code."@en ;
+    csvw:datatype "string" ;
+    csvw:name "atc_code" ;
+    csvw:propertyUrl <http://hl7.org/fhir/MedicationRequest.medicationCodeableConcept> ;
+    csvw:title "atc code"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_medication_requests/authored_on> a csvw:Column ;
+    dct:description "When the prescription was written."@en ;
+    csvw:datatype "dateTime" ;
+    csvw:name "authored_on" ;
+    csvw:propertyUrl <http://hl7.org/fhir/MedicationRequest.authoredOn> ;
+    csvw:title "authored on"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_medication_requests/display> a csvw:Column ;
+    dct:description "Name of the prescribed substance."@en ;
+    csvw:datatype "string" ;
+    csvw:name "display" ;
+    csvw:propertyUrl <http://hl7.org/fhir/CodeableConcept.text> ;
+    csvw:title "display"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_medication_requests/id> a csvw:Column ;
+    dct:description "MedicationRequest identifier."@en ;
+    csvw:datatype "string" ;
+    csvw:name "id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/MedicationRequest.id> ;
+    csvw:title "id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_medication_requests/patient_id> a csvw:Column ;
+    dct:description "Patient the prescription is for."@en ;
+    csvw:datatype "string" ;
+    csvw:name "patient_id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Reference.reference> ;
+    csvw:title "patient id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_observations> a csvw:Table ;
+    dct:description "One record per FHIR laboratory Observation."@en ;
+    dct:title "fhir_observations"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/display>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/effective>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/encounter_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/loinc_code>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/patient_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/unit>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/value> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/display> a csvw:Column ;
+    dct:description "Human-readable test name."@en ;
+    csvw:datatype "string" ;
+    csvw:name "display" ;
+    csvw:propertyUrl <http://hl7.org/fhir/CodeableConcept.text> ;
+    csvw:title "display"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/effective> a csvw:Column ;
+    dct:description "Clinically relevant time of the observation."@en ;
+    csvw:datatype "dateTime" ;
+    csvw:name "effective" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Observation.effectiveDateTime> ;
+    csvw:title "effective"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/encounter_id> a csvw:Column ;
+    dct:description "Encounter at which the sample was taken."@en ;
+    csvw:datatype "string" ;
+    csvw:name "encounter_id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Reference.reference> ;
+    csvw:title "encounter id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/id> a csvw:Column ;
+    dct:description "Observation identifier."@en ;
+    csvw:datatype "string" ;
+    csvw:name "id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Observation.id> ;
+    csvw:title "id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/loinc_code> a csvw:Column ;
+    dct:description "Laboratory test as LOINC code."@en ;
+    csvw:datatype "string" ;
+    csvw:name "loinc_code" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Observation.code> ;
+    csvw:title "loinc code"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/patient_id> a csvw:Column ;
+    dct:description "Patient the observation belongs to."@en ;
+    csvw:datatype "string" ;
+    csvw:name "patient_id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Reference.reference> ;
+    csvw:title "patient id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/unit> a csvw:Column ;
+    dct:description "Unit of the result as UCUM code."@en ;
+    csvw:datatype "string" ;
+    csvw:name "unit" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Quantity.code> ;
+    csvw:title "unit"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_observations/value> a csvw:Column ;
+    dct:description "Numeric result, in the unit given by `unit`."@en ;
+    csvw:datatype "double" ;
+    csvw:name "value" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Quantity.value> ;
+    csvw:title "value"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_patients> a csvw:Table ;
+    dct:description "One record per FHIR Patient."@en ;
+    dct:title "fhir_patients"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/fhir_patients/birth_date>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_patients/countries>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_patients/gender>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_patients/id> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_patients/birth_date> a csvw:Column ;
+    dct:description "Date of birth."@en ;
+    csvw:datatype "date" ;
+    csvw:name "birth_date" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Patient.birthDate> ;
+    csvw:title "birth date"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_patients/countries> a csvw:Column ;
+    dct:description "Countries of residence, ISO 3166-1 alpha-2; one per Patient.address."@en ;
+    csvw:datatype "json" ;
+    csvw:name "countries" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Address.country> ;
+    csvw:title "countries"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_patients/gender> a csvw:Column ;
+    dct:description "Administrative gender."@en ;
+    csvw:datatype "string" ;
+    csvw:name "gender" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Patient.gender> ;
+    csvw:title "gender"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_patients/id> a csvw:Column ;
+    dct:description "Pseudonymous patient identifier (Patient.id)."@en ;
+    csvw:datatype "string" ;
+    csvw:name "id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Patient.id> ;
+    csvw:title "id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_specimens> a csvw:Table ;
+    dct:description "One record per FHIR Specimen."@en ;
+    dct:title "fhir_specimens"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/fhir_specimens/collected>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_specimens/id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_specimens/patient_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_specimens/type_code> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_specimens/collected> a csvw:Column ;
+    dct:description "When the specimen was collected."@en ;
+    csvw:datatype "dateTime" ;
+    csvw:name "collected" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Specimen.collection.collectedDateTime> ;
+    csvw:title "collected"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_specimens/id> a csvw:Column ;
+    dct:description "Specimen identifier."@en ;
+    csvw:datatype "string" ;
+    csvw:name "id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Specimen.id> ;
+    csvw:title "id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_specimens/patient_id> a csvw:Column ;
+    dct:description "Patient the specimen was taken from."@en ;
+    csvw:datatype "string" ;
+    csvw:name "patient_id" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Reference.reference> ;
+    csvw:title "patient id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir_specimens/type_code> a csvw:Column ;
+    dct:description "Specimen type as SNOMED CT code."@en ;
+    csvw:datatype "string" ;
+    csvw:name "type_code" ;
+    csvw:propertyUrl <http://hl7.org/fhir/Specimen.type> ;
+    csvw:title "type code"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_expression> a csvw:Table ;
+    dct:description "Gene expression, one record per specimen and gene."@en ;
+    dct:title "omics_expression"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/omics_expression/ensembl_gene_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics_expression/gene_symbol>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics_expression/patient_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics_expression/specimen_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics_expression/tpm> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_expression/ensembl_gene_id> a csvw:Column ;
+    dct:description "Ensembl gene identifier."@en ;
+    csvw:datatype "string" ;
+    csvw:name "ensembl_gene_id" ;
+    csvw:title "ensembl gene id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_expression/gene_symbol> a csvw:Column ;
+    dct:description "HGNC gene symbol."@en ;
+    csvw:datatype "string" ;
+    csvw:name "gene_symbol" ;
+    csvw:title "gene symbol"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_expression/patient_id> a csvw:Column ;
+    dct:description "Patient the specimen was taken from."@en ;
+    csvw:datatype "string" ;
+    csvw:name "patient_id" ;
+    csvw:propertyUrl schema:Patient ;
+    csvw:title "patient id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_expression/specimen_id> a csvw:Column ;
+    dct:description "Specimen that was sequenced."@en ;
+    csvw:datatype "string" ;
+    csvw:name "specimen_id" ;
+    csvw:title "specimen id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_expression/tpm> a csvw:Column ;
+    dct:description "Expression in transcripts per million."@en ;
+    csvw:datatype "double" ;
+    csvw:name "tpm" ;
+    csvw:title "tpm"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_variants> a csvw:Table ;
+    dct:description "Somatic variants, one record per specimen and variant."@en ;
+    dct:title "omics_variants"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/omics_variants/alt>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics_variants/chrom>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics_variants/gene_symbol>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics_variants/genome_build>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics_variants/hgvs_p>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics_variants/patient_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics_variants/pos>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics_variants/ref>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics_variants/specimen_id> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_variants/alt> a csvw:Column ;
+    dct:description "Alternate allele."@en ;
+    csvw:datatype "string" ;
+    csvw:name "alt" ;
+    csvw:title "alt"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_variants/chrom> a csvw:Column ;
+    dct:description "Chromosome."@en ;
+    csvw:datatype "string" ;
+    csvw:name "chrom" ;
+    csvw:title "chrom"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_variants/gene_symbol> a csvw:Column ;
+    dct:description "HGNC gene symbol."@en ;
+    csvw:datatype "string" ;
+    csvw:name "gene_symbol" ;
+    csvw:title "gene symbol"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_variants/genome_build> a csvw:Column ;
+    dct:description "Reference genome assembly."@en ;
+    csvw:datatype "string" ;
+    csvw:name "genome_build" ;
+    csvw:title "genome build"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_variants/hgvs_p> a csvw:Column ;
+    dct:description "Protein change in HGVS notation."@en ;
+    csvw:datatype "string" ;
+    csvw:name "hgvs_p" ;
+    csvw:title "hgvs p"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_variants/patient_id> a csvw:Column ;
+    dct:description "Patient the specimen was taken from."@en ;
+    csvw:datatype "string" ;
+    csvw:name "patient_id" ;
+    csvw:propertyUrl schema:Patient ;
+    csvw:title "patient id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_variants/pos> a csvw:Column ;
+    dct:description "1-based position on the reference genome."@en ;
+    csvw:datatype "integer" ;
+    csvw:name "pos" ;
+    csvw:title "pos"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_variants/ref> a csvw:Column ;
+    dct:description "Reference allele."@en ;
+    csvw:datatype "string" ;
+    csvw:name "ref" ;
+    csvw:title "ref"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics_variants/specimen_id> a csvw:Column ;
+    dct:description "Specimen that was sequenced."@en ;
+    csvw:datatype "string" ;
+    csvw:name "specimen_id" ;
+    csvw:title "specimen id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_condition_occurrence> a csvw:Table ;
+    dct:description "OMOP CDM CONDITION_OCCURRENCE with the source patient identifier joined in."@en ;
+    dct:title "omop_condition_occurrence"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/omop_condition_occurrence/condition_concept_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_condition_occurrence/condition_occurrence_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_condition_occurrence/condition_source_value>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_condition_occurrence/condition_start_date>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_condition_occurrence/person_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_condition_occurrence/person_source_value> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_condition_occurrence/condition_concept_id> a csvw:Column ;
+    dct:description "OMOP standard concept (0 = unmapped)."@en ;
+    csvw:datatype "integer" ;
+    csvw:name "condition_concept_id" ;
+    csvw:title "condition concept id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_condition_occurrence/condition_occurrence_id> a csvw:Column ;
+    dct:description "Identifier of the condition record."@en ;
+    csvw:datatype "integer" ;
+    csvw:name "condition_occurrence_id" ;
+    csvw:title "condition occurrence id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_condition_occurrence/condition_source_value> a csvw:Column ;
+    dct:description "Diagnosis code in the source data (ICD-10)."@en ;
+    csvw:datatype "string" ;
+    csvw:name "condition_source_value" ;
+    csvw:title "condition source value"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_condition_occurrence/condition_start_date> a csvw:Column ;
+    dct:description "Start date of the condition."@en ;
+    csvw:datatype "date" ;
+    csvw:name "condition_start_date" ;
+    csvw:title "condition start date"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_condition_occurrence/person_id> a csvw:Column ;
+    dct:description "Person the condition belongs to."@en ;
+    csvw:datatype "integer" ;
+    csvw:name "person_id" ;
+    csvw:propertyUrl schema:Patient ;
+    csvw:title "person id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_condition_occurrence/person_source_value> a csvw:Column ;
+    dct:description "Patient identifier in the source data."@en ;
+    csvw:datatype "string" ;
+    csvw:name "person_source_value" ;
+    csvw:title "person source value"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_measurement> a csvw:Table ;
+    dct:description "OMOP CDM MEASUREMENT (laboratory results)."@en ;
+    dct:title "omop_measurement"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/omop_measurement/measurement_date>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_measurement/measurement_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_measurement/measurement_source_value>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_measurement/person_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_measurement/unit_source_value>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_measurement/value_as_number> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_measurement/measurement_date> a csvw:Column ;
+    dct:description "Date of the measurement."@en ;
+    csvw:datatype "date" ;
+    csvw:name "measurement_date" ;
+    csvw:title "measurement date"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_measurement/measurement_id> a csvw:Column ;
+    dct:description "Identifier of the measurement record."@en ;
+    csvw:datatype "integer" ;
+    csvw:name "measurement_id" ;
+    csvw:title "measurement id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_measurement/measurement_source_value> a csvw:Column ;
+    dct:description "Laboratory test in the source data (LOINC)."@en ;
+    csvw:datatype "string" ;
+    csvw:name "measurement_source_value" ;
+    csvw:title "measurement source value"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_measurement/person_id> a csvw:Column ;
+    dct:description "Person the measurement belongs to."@en ;
+    csvw:datatype "integer" ;
+    csvw:name "person_id" ;
+    csvw:propertyUrl schema:Patient ;
+    csvw:title "person id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_measurement/unit_source_value> a csvw:Column ;
+    dct:description "Unit of the result as UCUM code."@en ;
+    csvw:datatype "string" ;
+    csvw:name "unit_source_value" ;
+    csvw:title "unit source value"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_measurement/value_as_number> a csvw:Column ;
+    dct:description "Numeric result, in the unit given by `unit_source_value`."@en ;
+    csvw:datatype "double" ;
+    csvw:name "value_as_number" ;
+    csvw:title "value as number"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_person> a csvw:Table ;
+    dct:description "OMOP CDM PERSON, one record per person."@en ;
+    dct:title "omop_person"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/omop_person/gender_concept_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_person/person_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_person/person_source_value>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_person/year_of_birth> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_person/gender_concept_id> a csvw:Column ;
+    dct:description "OMOP standard concept for gender."@en ;
+    csvw:datatype "integer" ;
+    csvw:name "gender_concept_id" ;
+    csvw:title "gender concept id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_person/person_id> a csvw:Column ;
+    dct:description "OMOP person identifier."@en ;
+    csvw:datatype "integer" ;
+    csvw:name "person_id" ;
+    csvw:propertyUrl schema:Patient ;
+    csvw:title "person id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_person/person_source_value> a csvw:Column ;
+    dct:description "Patient identifier in the source data (FHIR Patient.id)."@en ;
+    csvw:datatype "string" ;
+    csvw:name "person_source_value" ;
+    csvw:title "person source value"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop_person/year_of_birth> a csvw:Column ;
+    dct:description "Year of birth."@en ;
+    csvw:datatype "integer" ;
+    csvw:name "year_of_birth" ;
+    csvw:title "year of birth"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/patient_splits> a csvw:Table ;
+    dct:description "Split assignment per patient. All records of a patient belong to the same split."@en ;
+    dct:title "patient_splits"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/patient_splits/patient_id>,
+        <https://example.org/ehds/datasets/synthetic-cohort/patient_splits/split> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/patient_splits/patient_id> a csvw:Column ;
+    dct:description "Pseudonymous patient identifier."@en ;
+    csvw:datatype "string" ;
+    csvw:name "patient_id" ;
+    csvw:propertyUrl schema:Patient ;
+    csvw:title "patient id"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/patient_splits/split> a csvw:Column ;
+    dct:description "Name of the split the patient belongs to."@en ;
+    csvw:datatype "string" ;
+    csvw:name "split" ;
+    csvw:title "split"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/split_names> a csvw:Table ;
+    dct:description "The ML splits used in this dataset."@en ;
+    dct:title "split_names"@en ;
+    csvw:column <https://example.org/ehds/datasets/synthetic-cohort/split_names/name>,
+        <https://example.org/ehds/datasets/synthetic-cohort/split_names/url> .
+
+<https://example.org/ehds/datasets/synthetic-cohort/split_names/name> a csvw:Column ;
+    dct:description "Name of the split."@en ;
+    csvw:datatype "string" ;
+    csvw:name "name" ;
+    csvw:title "name"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/split_names/url> a csvw:Column ;
+    dct:description "Croissant split concept."@en ;
+    csvw:datatype "anyURI" ;
+    csvw:name "url" ;
+    csvw:propertyUrl ns1:Split ;
+    csvw:title "url"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/variables> a csvw:TableGroup ;
+    dct:title "Variables of EHDS synthetic multimodal cohort"@en ;
+    csvw:table <https://example.org/ehds/datasets/synthetic-cohort/dicom_instances>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom_manifest>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_conditions>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_diagnostic_reports>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_encounters>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_imaging_studies>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_medication_requests>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_observations>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_patients>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir_specimens>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics_expression>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics_variants>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_condition_occurrence>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_measurement>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop_person>,
+        <https://example.org/ehds/datasets/synthetic-cohort/patient_splits>,
+        <https://example.org/ehds/datasets/synthetic-cohort/split_names> .
+
+<https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/ATC> a dct:Standard .
+
+<https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/DICOM-CT> a dct:Standard .
+
+<https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/HGNC> a dct:Standard .
+
+<https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/ICD-10> a dct:Standard .
+
+<https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/LOINC> a dct:Standard .
+
+<https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/OHDSI-VOCAB> a dct:Standard .
+
+<https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/SNOMED-CT> a dct:Standard .
+
+<https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/UCUM> a dct:Standard .
+
+dpvpd:Age a dpv:PersonalData .
+
+dpvpd:Gender a dpv:PersonalData .
+
+dpvpd:Genetic a dpv:PersonalData .
+
+dpvpd:HealthRecord a dpv:PersonalData .
+
+<https://www.iana.org/assignments/media-types/application/dicom> a dct:MediaType .
+
+<https://www.iana.org/assignments/media-types/text/plain> a dct:MediaType .
+
+<http://publications.europa.eu/resource/authority/file-type/TSV> a dct:MediaTypeOrExtent .
+
+<https://example.org/ehds/datasets/synthetic-cohort> a dcat:Dataset,
+        foaf:Document ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    healthdcatap:hasCodingSystem <https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/ATC>,
+        <https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/DICOM-CT>,
+        <https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/HGNC>,
+        <https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/ICD-10>,
+        <https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/LOINC>,
+        <https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/OHDSI-VOCAB>,
+        <https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/SNOMED-CT>,
+        <https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/UCUM> ;
+    healthdcatap:hasStructuredData true ;
+    healthdcatap:hasVariables <https://example.org/ehds/datasets/synthetic-cohort/variables> ;
+    healthdcatap:hdab [ a foaf:Agent ;
+            cv:contactPoint [ a cv:ContactPoint ;
+                    cv:contactPage <https://example.org/hdab/apply> ;
+                    cv:email "hdab@example.org"@en ] ;
+            foaf:name "Example Health Data Access Body (fictional)"@en ] ;
+    healthdcatap:healthCategory <https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/EHRS>,
+        <https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/HGPD>,
+        <https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/HPML> ;
+    healthdcatap:healthTheme <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-theme/CANCER_DISEASE>,
+        <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-theme/NONCOMMUNICABLE_DISEASES> ;
+    healthdcatap:maxTypicalAge "83"^^xsd:nonNegativeInteger ;
+    healthdcatap:minTypicalAge "32"^^xsd:nonNegativeInteger ;
+    healthdcatap:numberOfRecords "417"^^xsd:nonNegativeInteger ;
+    healthdcatap:numberOfUniqueIndividuals "12"^^xsd:nonNegativeInteger ;
+    healthdcatap:populationCoverage "Fictional adults with chronic conditions; every second patient has non-small cell lung cancer with imaging and tumour sequencing."@en ;
+    healthdcatap:retentionPeriod [ a dct:PeriodOfTime ;
+            dcat:endDate "2036-11-27"^^xsd:date ;
+            dcat:startDate "2026-11-27"^^xsd:date ] ;
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC> ;
+    dct:conformsTo <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/DICOM>,
+        <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR>,
+        <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/OMOP-CDM> ;
+    dct:creator [ a foaf:Agent ;
+            cv:contactPoint [ a cv:ContactPoint ;
+                    cv:contactPage <https://example.org/hospital> ] ;
+            foaf:name "Example University Hospital (fictional)"@en ] ;
+    dct:description "Synthetic cohort of fictional patients described the way a non-public EHDS dataset would be: HL7 FHIR R4 resources (patients, encounters, diagnoses, laboratory results, prescriptions, imaging studies and reports, specimens), CT-like DICOM images, gene expression and somatic variants, and the same cohort in OMOP CDM layout. All records are linked by a pseudonymous patient identifier. Every distribution is a synthetic sample."@en ;
+    dct:identifier "https://example.org/ehds/datasets/synthetic-cohort" ;
+    dct:issued "2026-11-27"^^xsd:date ;
+    dct:language <http://publications.europa.eu/resource/authority/language/ENG> ;
+    dct:provenance [ a dct:ProvenanceStatement ;
+            rdfs:label "Generated by the croissant-ehds synthetic generator (seeded random numbers). No real person, record or image was used."@en ] ;
+    dct:publisher [ a foaf:Agent ;
+            cv:contactPoint [ a cv:ContactPoint ;
+                    cv:contactPage <https://example.org/hospital> ] ;
+            foaf:name "Example University Hospital (fictional)"@en ] ;
+    dct:spatial <http://publications.europa.eu/resource/authority/country/BEL>,
+        <http://publications.europa.eu/resource/authority/country/DEU>,
+        <http://publications.europa.eu/resource/authority/country/ESP>,
+        <http://publications.europa.eu/resource/authority/country/FRA>,
+        <http://publications.europa.eu/resource/authority/country/ITA>,
+        <http://publications.europa.eu/resource/authority/country/NLD> ;
+    dct:temporal [ a dct:PeriodOfTime ;
+            dcat:endDate "2024-12-31"^^xsd:date ;
+            dcat:startDate "2021-01-04"^^xsd:date ] ;
+    dct:title "EHDS synthetic multimodal cohort"@en ;
+    dct:type <http://publications.europa.eu/resource/authority/dataset-type/SYNTHETIC_DATA> ;
+    adms:sample <https://example.org/ehds/datasets/synthetic-cohort/dicom-files>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom-manifest>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-condition>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-diagnosticreport>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-encounter>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-imagingstudy>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-medicationrequest>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-observation>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-patient>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-specimen>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics-expression>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics-variants>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics-variants-vcf>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop-condition-occurrence>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop-measurement>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop-person>,
+        <https://example.org/ehds/datasets/synthetic-cohort/patient-splits> ;
+    dcat:contactPoint [ a vcard:Kind ;
+            vcard:hasEmail <mailto:data-access@example.org> ;
+            vcard:hasURL <https://example.org/ehds/contact> ] ;
+    dcat:distribution <https://example.org/ehds/datasets/synthetic-cohort/dicom-files>,
+        <https://example.org/ehds/datasets/synthetic-cohort/dicom-manifest>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-condition>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-diagnosticreport>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-encounter>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-imagingstudy>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-medicationrequest>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-observation>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-patient>,
+        <https://example.org/ehds/datasets/synthetic-cohort/fhir-specimen>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics-expression>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics-variants>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omics-variants-vcf>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop-condition-occurrence>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop-measurement>,
+        <https://example.org/ehds/datasets/synthetic-cohort/omop-person>,
+        <https://example.org/ehds/datasets/synthetic-cohort/patient-splits> ;
+    dcat:keyword "DICOM"@en,
+        "EHDS"@en,
+        "FHIR"@en,
+        "HealthDCAT-AP"@en,
+        "OMOP"@en,
+        "multimodal"@en,
+        "omics"@en,
+        "synthetic"@en ;
+    dcat:landingPage <https://example.org/ehds/datasets/synthetic-cohort> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/HEAL> ;
+    dcat:version "0.1.0" ;
+    prov:wasGeneratedBy [ a prov:Activity ;
+            rdfs:label "Synthetic data generation"@en ;
+            dct:type <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/MODELS_SIMULATIONS> ] ;
+    dpv:hasLegalBasis [ a dpv:LegalBasis ;
+            dct:description "Secondary use under a data permit issued by a health data access body (EHDS Article 68)."@en ;
+            dct:source <http://data.europa.eu/eli/reg/2025/327/oj> ] ;
+    dpv:hasPersonalData dpvpd:Age,
+        dpvpd:Gender,
+        dpvpd:Genetic,
+        dpvpd:HealthRecord ;
+    dpv:hasPurpose [ a dpv:Purpose ;
+            dct:description "Scientific research related to the health or care sectors, including training, testing and evaluating of algorithms (EHDS Article 53(1)(e))."@en ] .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom-files> a ns1:FileSet,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    ns1:includes "data/dicom/*/*/*/*.dcm"@en ;
+    dct:conformsTo <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/DICOM> ;
+    dct:description "CT-like DICOM instances, laid out as <patient>/<study>/<series>/<instance>.dcm."@en ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "dicom-files"@en ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/dicom> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:description "CT-like DICOM instances, laid out as <patient>/<study>/<series>/<instance>.dcm."@en ;
+    schema:encodingFormat "image/dicom"@en ;
+    schema:name "dicom-files"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/dicom-manifest> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:conformsTo <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/DICOM> ;
+    dct:description "Sidecar table with one row per DICOM instance and selected header attributes."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/CSV> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "dicom-manifest"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "9b6e41181eb03f296d107ee09cd5e6aa5fab5018ca3e3d9de976b1a238a17955"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "5730"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "5730 B"@en ;
+    schema:contentUrl "data/imaging/dicom_manifest.csv"@en ;
+    schema:description "Sidecar table with one row per DICOM instance and selected header attributes."@en ;
+    schema:encodingFormat "text/csv"@en ;
+    schema:name "dicom-manifest"@en ;
+    schema:sha256 "9b6e41181eb03f296d107ee09cd5e6aa5fab5018ca3e3d9de976b1a238a17955"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir-condition> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:conformsTo <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR> ;
+    dct:description "FHIR R4 Condition resources (ICD-10 and SNOMED CT)."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/JSON> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "fhir-condition"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "25f504697e74390f419ec97fc873dc2bf69ec5e6736bbe2c0fd00103610df849"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "23629"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "23629 B"@en ;
+    schema:contentUrl "data/fhir/Condition.ndjson"@en ;
+    schema:description "FHIR R4 Condition resources (ICD-10 and SNOMED CT)."@en ;
+    schema:encodingFormat "application/jsonlines"@en ;
+    schema:name "fhir-condition"@en ;
+    schema:sha256 "25f504697e74390f419ec97fc873dc2bf69ec5e6736bbe2c0fd00103610df849"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir-diagnosticreport> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:conformsTo <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR> ;
+    dct:description "FHIR R4 DiagnosticReport resources (imaging reports)."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/JSON> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "fhir-diagnosticreport"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "d011fc730336d99b1b157515da579792a116893e66ee83614a907eab2178a503"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "4314"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "4314 B"@en ;
+    schema:contentUrl "data/fhir/DiagnosticReport.ndjson"@en ;
+    schema:description "FHIR R4 DiagnosticReport resources (imaging reports)."@en ;
+    schema:encodingFormat "application/jsonlines"@en ;
+    schema:name "fhir-diagnosticreport"@en ;
+    schema:sha256 "d011fc730336d99b1b157515da579792a116893e66ee83614a907eab2178a503"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir-encounter> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:conformsTo <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR> ;
+    dct:description "FHIR R4 Encounter resources."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/JSON> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "fhir-encounter"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "e7bfebc4b87d7c72d1f02d2bb1373b4959156e207ae800d2ce7ed458ca8b0fcf"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "9624"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "9624 B"@en ;
+    schema:contentUrl "data/fhir/Encounter.ndjson"@en ;
+    schema:description "FHIR R4 Encounter resources."@en ;
+    schema:encodingFormat "application/jsonlines"@en ;
+    schema:name "fhir-encounter"@en ;
+    schema:sha256 "e7bfebc4b87d7c72d1f02d2bb1373b4959156e207ae800d2ce7ed458ca8b0fcf"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir-imagingstudy> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:conformsTo <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR> ;
+    dct:description "FHIR R4 ImagingStudy resources describing the DICOM studies."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/JSON> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "fhir-imagingstudy"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "73790ca06cb26eba7e05dd2997bc869e2199e9124213532688047a2e19ed9a2c"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "9088"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "9088 B"@en ;
+    schema:contentUrl "data/fhir/ImagingStudy.ndjson"@en ;
+    schema:description "FHIR R4 ImagingStudy resources describing the DICOM studies."@en ;
+    schema:encodingFormat "application/jsonlines"@en ;
+    schema:name "fhir-imagingstudy"@en ;
+    schema:sha256 "73790ca06cb26eba7e05dd2997bc869e2199e9124213532688047a2e19ed9a2c"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir-medicationrequest> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:conformsTo <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR> ;
+    dct:description "FHIR R4 MedicationRequest resources (ATC)."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/JSON> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "fhir-medicationrequest"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "77e0c8d4a3fc26268d54c76172f6ad7acd815c8380047d81066161411edd7b83"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "5938"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "5938 B"@en ;
+    schema:contentUrl "data/fhir/MedicationRequest.ndjson"@en ;
+    schema:description "FHIR R4 MedicationRequest resources (ATC)."@en ;
+    schema:encodingFormat "application/jsonlines"@en ;
+    schema:name "fhir-medicationrequest"@en ;
+    schema:sha256 "77e0c8d4a3fc26268d54c76172f6ad7acd815c8380047d81066161411edd7b83"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir-observation> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:conformsTo <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR> ;
+    dct:description "FHIR R4 laboratory Observation resources (LOINC, UCUM)."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/JSON> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "fhir-observation"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "47482696e9dad89a3779a05105703413a3ca3e17c2907e74ce5c10c6c93f9c29"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "72060"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "72060 B"@en ;
+    schema:contentUrl "data/fhir/Observation.ndjson"@en ;
+    schema:description "FHIR R4 laboratory Observation resources (LOINC, UCUM)."@en ;
+    schema:encodingFormat "application/jsonlines"@en ;
+    schema:name "fhir-observation"@en ;
+    schema:sha256 "47482696e9dad89a3779a05105703413a3ca3e17c2907e74ce5c10c6c93f9c29"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir-patient> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:conformsTo <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR> ;
+    dct:description "FHIR R4 Patient resources, one JSON document per line."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/JSON> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "fhir-patient"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "03bc7e6afbc5e66852759ac65e7a0a9b55f8ca0748076b4a2715e9440c19433f"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "3964"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "3964 B"@en ;
+    schema:contentUrl "data/fhir/Patient.ndjson"@en ;
+    schema:description "FHIR R4 Patient resources, one JSON document per line."@en ;
+    schema:encodingFormat "application/jsonlines"@en ;
+    schema:name "fhir-patient"@en ;
+    schema:sha256 "03bc7e6afbc5e66852759ac65e7a0a9b55f8ca0748076b4a2715e9440c19433f"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/fhir-specimen> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:conformsTo <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR> ;
+    dct:description "FHIR R4 Specimen resources for the sequenced tissue samples."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/JSON> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "fhir-specimen"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "2f00d6f52c1d6e6a5ca5f5a8d6b8a7bfc953b95ebc55f995a3fe8435b7144358"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "2424"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "2424 B"@en ;
+    schema:contentUrl "data/fhir/Specimen.ndjson"@en ;
+    schema:description "FHIR R4 Specimen resources for the sequenced tissue samples."@en ;
+    schema:encodingFormat "application/jsonlines"@en ;
+    schema:name "fhir-specimen"@en ;
+    schema:sha256 "2f00d6f52c1d6e6a5ca5f5a8d6b8a7bfc953b95ebc55f995a3fe8435b7144358"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics-expression> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:description "Gene expression in transcripts per million, one row per specimen and gene."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/TSV> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "omics-expression"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "bb02cfcf007e8c8e1c521df470bfc5b5fd62ebc66e3f718cd9c8dfffa451dcb1"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "2765"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/tab-separated-values> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "2765 B"@en ;
+    schema:contentUrl "data/omics/expression_tpm.tsv"@en ;
+    schema:description "Gene expression in transcripts per million, one row per specimen and gene."@en ;
+    schema:encodingFormat "text/tab-separated-values"@en ;
+    schema:name "omics-expression"@en ;
+    schema:sha256 "bb02cfcf007e8c8e1c521df470bfc5b5fd62ebc66e3f718cd9c8dfffa451dcb1"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics-variants> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:description "Somatic variants, one row per specimen and variant (GRCh38)."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/TSV> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "omics-variants"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "bfa4783da3c64dadf36b6fe5e508438ebcf48fa8c280a54c5f7ede8bdf6951da"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "594"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/tab-separated-values> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "594 B"@en ;
+    schema:contentUrl "data/omics/variants.tsv"@en ;
+    schema:description "Somatic variants, one row per specimen and variant (GRCh38)."@en ;
+    schema:encodingFormat "text/tab-separated-values"@en ;
+    schema:name "omics-variants"@en ;
+    schema:sha256 "bfa4783da3c64dadf36b6fe5e508438ebcf48fa8c280a54c5f7ede8bdf6951da"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omics-variants-vcf> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:description "The same variants as VCF 4.2. Described here but not exposed as a RecordSet: mlcroissant has no VCF reader."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/VCF> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "omics-variants-vcf"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "7b302cc3244ac1bf5d4d2223ea0390000729edf5add1f0c11ca3cb98b8c95631"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "525"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/plain> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "525 B"@en ;
+    schema:contentUrl "data/omics/variants.vcf"@en ;
+    schema:description "The same variants as VCF 4.2. Described here but not exposed as a RecordSet: mlcroissant has no VCF reader."@en ;
+    schema:encodingFormat "text/x-vcf"@en ;
+    schema:name "omics-variants-vcf"@en ;
+    schema:sha256 "7b302cc3244ac1bf5d4d2223ea0390000729edf5add1f0c11ca3cb98b8c95631"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop-condition-occurrence> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:conformsTo <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/OMOP-CDM> ;
+    dct:description "OMOP CDM v5.4 CONDITION_OCCURRENCE table."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/CSV> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "omop-condition-occurrence"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "665fde20d75e09b905cf22c7ac4fc3258ee2d483e42a5f3479ba05a38c829aeb"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "888"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "888 B"@en ;
+    schema:contentUrl "data/omop/condition_occurrence.csv"@en ;
+    schema:description "OMOP CDM v5.4 CONDITION_OCCURRENCE table."@en ;
+    schema:encodingFormat "text/csv"@en ;
+    schema:name "omop-condition-occurrence"@en ;
+    schema:sha256 "665fde20d75e09b905cf22c7ac4fc3258ee2d483e42a5f3479ba05a38c829aeb"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop-measurement> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:conformsTo <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/OMOP-CDM> ;
+    dct:description "OMOP CDM v5.4 MEASUREMENT table."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/CSV> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "omop-measurement"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "5bd2b9d63cd27ccbcbaa0d896778acb700eb1e4d61f3bc5eb609a86597a7ad0e"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "4266"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "4266 B"@en ;
+    schema:contentUrl "data/omop/measurement.csv"@en ;
+    schema:description "OMOP CDM v5.4 MEASUREMENT table."@en ;
+    schema:encodingFormat "text/csv"@en ;
+    schema:name "omop-measurement"@en ;
+    schema:sha256 "5bd2b9d63cd27ccbcbaa0d896778acb700eb1e4d61f3bc5eb609a86597a7ad0e"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/omop-person> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:conformsTo <https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/OMOP-CDM> ;
+    dct:description "OMOP CDM v5.4 PERSON table."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/CSV> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "omop-person"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "2ebc7d181f69dbd23dc42b62d710db14fe76cb940b1e86df0d382e697f977b12"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "553"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "553 B"@en ;
+    schema:contentUrl "data/omop/person.csv"@en ;
+    schema:description "OMOP CDM v5.4 PERSON table."@en ;
+    schema:encodingFormat "text/csv"@en ;
+    schema:name "omop-person"@en ;
+    schema:sha256 "2ebc7d181f69dbd23dc42b62d710db14fe76cb940b1e86df0d382e697f977b12"@en .
+
+<https://example.org/ehds/datasets/synthetic-cohort/patient-splits> a ns1:FileObject,
+        dcat:Distribution ;
+    dcatap:applicableLegislation <http://data.europa.eu/eli/reg/2025/327/oj> ;
+    dct:description "Patient-level assignment to train, validation and test."@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/CSV> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "patient-splits"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "0daf408355596692b4c3af2a3b2384e2f5a28871e389600b98332a7ba6e1ee1d"^^xsd:hexBinary ] ;
+    dcat:accessURL <https://example.org/hdab/apply> ;
+    dcat:byteSize "155"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;
+    odrl:hasPolicy <https://example.org/ehds/datasets/synthetic-cohort/policy> ;
+    schema:contentSize "155 B"@en ;
+    schema:contentUrl "data/cohort/splits.csv"@en ;
+    schema:description "Patient-level assignment to train, validation and test."@en ;
+    schema:encodingFormat "text/csv"@en ;
+    schema:name "patient-splits"@en ;
+    schema:sha256 "0daf408355596692b4c3af2a3b2384e2f5a28871e389600b98332a7ba6e1ee1d"@en .
+
+<https://www.iana.org/assignments/media-types/text/tab-separated-values> a dct:MediaType .
+
+<https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/DICOM> a dct:Standard .
+
+<https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/OMOP-CDM> a dct:Standard .
+
+<http://publications.europa.eu/resource/authority/file-type/CSV> a dct:MediaTypeOrExtent .
+
+<https://www.iana.org/assignments/media-types/text/csv> a dct:MediaType .
+
+<http://publications.europa.eu/resource/authority/file-type/JSON> a dct:MediaTypeOrExtent .
+
+<https://www.iana.org/assignments/media-types/application/json> a dct:MediaType .
+
+<https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR> a dct:Standard .
+
+<https://creativecommons.org/publicdomain/zero/1.0/> a dct:LicenseDocument .
+
+<https://example.org/ehds/datasets/synthetic-cohort/policy> a odrl:Offer,
+        odrl:Policy ;
+    odrl:permission [ a odrl:Permission ;
+            odrl:action odrl:use ;
+            odrl:constraint [ a odrl:Constraint ;
+                    odrl:leftOperand odrl:purpose ;
+                    odrl:operator odrl:isA ;
+                    odrl:rightOperand <http://purl.obolibrary.org/obo/DUO_0000006> ] ;
+            odrl:target <https://example.org/ehds/datasets/synthetic-cohort> ] .
+
+<http://data.europa.eu/eli/reg/2025/327/oj> a eli:LegalResource .
+

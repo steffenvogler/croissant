@@ -1,0 +1,13 @@
+patient_id,split
+P0001,train
+P0002,train
+P0003,train
+P0004,train
+P0005,val
+P0006,test
+P0007,train
+P0008,train
+P0009,train
+P0010,train
+P0011,val
+P0012,test

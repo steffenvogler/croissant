@@ -1,0 +1,6 @@
+patient_id,sex,birth_year,diagnosis_icd10
+S0001,female,1958,E11.9
+S0002,male,1971,I10
+S0003,female,1949,C34.9
+S0004,male,1983,J44.9
+S0005,female,1966,N18.3

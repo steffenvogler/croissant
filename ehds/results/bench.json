@@ -1,0 +1,153 @@
+{
+  "machine": {
+    "python": "3.12.8",
+    "platform": "macOS-14.7.2-arm64-arm-64bit",
+    "processor": "arm64"
+  },
+  "mlcroissant": "1.1.0",
+  "repeat": 3,
+  "image_size": 32,
+  "results": [
+    {
+      "patients": 12,
+      "records_total": 417,
+      "data_bytes": 220137,
+      "metadata_bytes": 76950,
+      "healthdcat_triples": 1233,
+      "healthdcat_conforms": true,
+      "seconds": {
+        "generate": 0.08874795799965796,
+        "build": 0.10612499999933789,
+        "validate": 0.08688950000032492,
+        "export": 0.028410832999725244,
+        "shacl": 0.10295770799984894
+      },
+      "load": {
+        "fhir_observations": {
+          "records": 100,
+          "seconds": 0.01131241700022656,
+          "records_per_second": 8839.843863428765
+        },
+        "fhir_conditions": {
+          "records": 24,
+          "seconds": 0.004595291000441648,
+          "records_per_second": 5222.737797822464
+        },
+        "omop_measurement": {
+          "records": 100,
+          "seconds": 0.005338582999684149,
+          "records_per_second": 18731.562290202546
+        },
+        "omics_expression": {
+          "records": 60,
+          "seconds": 0.0034795830006260076,
+          "records_per_second": 17243.445547700823
+        },
+        "dicom_instances": {
+          "records": 24,
+          "seconds": 0.045568749999802094,
+          "records_per_second": 526.6767247314054
+        },
+        "pandas_observations_baseline": {
+          "records": 100,
+          "seconds": 0.0024667079997016117,
+          "records_per_second": 40539.86122885101
+        }
+      }
+    },
+    {
+      "patients": 120,
+      "records_total": 4208,
+      "data_bytes": 2208205,
+      "metadata_bytes": 76968,
+      "healthdcat_triples": 1233,
+      "healthdcat_conforms": true,
+      "seconds": {
+        "generate": 0.2882149590004701,
+        "build": 0.10590158400009386,
+        "validate": 0.0862200829997164,
+        "export": 0.027922750000470842,
+        "shacl": 0.1022853340000438
+      },
+      "load": {
+        "fhir_observations": {
+          "records": 1030,
+          "seconds": 0.09061366600053589,
+          "records_per_second": 11366.938845558998
+        },
+        "fhir_conditions": {
+          "records": 229,
+          "seconds": 0.01929670800018357,
+          "records_per_second": 11867.309180292385
+        },
+        "omop_measurement": {
+          "records": 1030,
+          "seconds": 0.041046750000532484,
+          "records_per_second": 25093.33869275005
+        },
+        "omics_expression": {
+          "records": 600,
+          "seconds": 0.019834499999888067,
+          "records_per_second": 30250.32140983569
+        },
+        "dicom_instances": {
+          "records": 240,
+          "seconds": 0.45002349999958824,
+          "records_per_second": 533.3054829363791
+        },
+        "pandas_observations_baseline": {
+          "records": 1030,
+          "seconds": 0.009551250000185973,
+          "records_per_second": 107839.28804920244
+        }
+      }
+    },
+    {
+      "patients": 600,
+      "records_total": 21299,
+      "data_bytes": 11175680,
+      "metadata_bytes": 76983,
+      "healthdcat_triples": 1233,
+      "healthdcat_conforms": true,
+      "seconds": {
+        "generate": 1.2906451250000828,
+        "build": 0.10981666699990456,
+        "validate": 0.08571699999993143,
+        "export": 0.027891083000213257,
+        "shacl": 0.10281837499951507
+      },
+      "load": {
+        "fhir_observations": {
+          "records": 5190,
+          "seconds": 0.4508961249994172,
+          "records_per_second": 11510.411627526646
+        },
+        "fhir_conditions": {
+          "records": 1194,
+          "seconds": 0.09268449999945005,
+          "records_per_second": 12882.412917015085
+        },
+        "omop_measurement": {
+          "records": 5190,
+          "seconds": 0.196566375000657,
+          "records_per_second": 26403.29507008843
+        },
+        "omics_expression": {
+          "records": 3000,
+          "seconds": 0.0907025420001446,
+          "records_per_second": 33075.14799304321
+        },
+        "dicom_instances": {
+          "records": 1200,
+          "seconds": 2.236226834000263,
+          "records_per_second": 536.6181917481896
+        },
+        "pandas_observations_baseline": {
+          "records": 5190,
+          "seconds": 0.04817425000055664,
+          "records_per_second": 107733.90348453855
+        }
+      }
+    }
+  ]
+}

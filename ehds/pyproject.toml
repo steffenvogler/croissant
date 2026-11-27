@@ -1,0 +1,22 @@
+[project]
+name = "croissant-ehds"
+version = "0.1.0"
+description = "EHDS profile of Croissant: synthetic multimodal health data, HealthDCAT-AP export, readiness checks and fit-gap probes."
+requires-python = ">=3.10"
+dependencies = ["mlcroissant[dicom]", "rdflib>=7", "pyshacl>=0.26", "numpy", "pandas"]
+
+[project.optional-dependencies]
+fhir = ["fhir.resources>=8"]
+dev = ["pytest", "fhir.resources>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["croissant_ehds"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]

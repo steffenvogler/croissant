@@ -1,0 +1,209 @@
+[
+  {
+    "id": "P01",
+    "area": "catalogue",
+    "title": "External-vocabulary properties survive load and to_json()",
+    "priority": "critical",
+    "status": "supported",
+    "expected": "HealthDCAT-AP, DPV, ODRL and PROV properties on Dataset, FileObject, RecordSet and Field are preserved",
+    "observed": "6/6 properties preserved"
+  },
+  {
+    "id": "P02",
+    "area": "catalogue",
+    "title": "Typed literals in extension properties keep their datatype",
+    "priority": "convenience",
+    "status": "gap",
+    "expected": "{\"@value\": \"2026-01-01\", \"@type\": \"xsd:date\"} is written back with its datatype",
+    "observed": "written back as '2026-01-01': datatype dropped; the HealthDCAT-AP export has to restore xsd:date"
+  },
+  {
+    "id": "P03",
+    "area": "catalogue",
+    "title": "Extension properties may reference the dataset node",
+    "priority": "convenience",
+    "status": "gap",
+    "expected": "an ODRL policy with odrl:target pointing back at the dataset @id loads",
+    "observed": "KeyError: 'https://schema.org/version' (reference cycle in JSON-LD expansion); target omitted, export adds it"
+  },
+  {
+    "id": "P04",
+    "area": "catalogue",
+    "title": "Multilingual name and description",
+    "priority": "convenience",
+    "status": "supported",
+    "expected": "language maps round-trip",
+    "observed": "description={'de': 'Synthetische Kohorte', 'en': 'Synthetic cohort', 'fr': 'Cohorte synth\u00e9tique'}"
+  },
+  {
+    "id": "P05",
+    "area": "catalogue",
+    "title": "Catalogue-only description (no distribution)",
+    "priority": "critical",
+    "status": "supported",
+    "expected": "a non-public dataset can be described before any file is shared",
+    "observed": "errors=0, warnings=0"
+  },
+  {
+    "id": "P06",
+    "area": "access",
+    "title": "FileObject for a file inside a secure processing environment",
+    "priority": "critical",
+    "status": "workaround",
+    "expected": "a FileObject without a public contentUrl or checksum (the file is only reachable after a data permit) validates",
+    "observed": "no checksum: At least one of these properties should be defined: ['md5', 'sha256'].; no contentUrl: Property \"https://schema.org/contentUrl\" is mandatory, but does not ex; no checksum, isLiveDataset: ok. isLiveDataset misstates the dataset."
+  },
+  {
+    "id": "P07",
+    "area": "linkage",
+    "title": "Identifiers with leading zeros keep their value",
+    "priority": "critical",
+    "status": "gap",
+    "expected": "patient id \"00042\" stays \"00042\" in CSV and JSON Lines when the field is sc:Text",
+    "observed": "read back as {'csv': '42', 'jsonl': '42'}: the reader infers numbers before the sc:Text cast"
+  },
+  {
+    "id": "P08",
+    "area": "linkage",
+    "title": "Join on a text key (foreign key between RecordSets)",
+    "priority": "critical",
+    "status": "supported",
+    "expected": "observations/patient_id references patients/id and brings in patients/sex",
+    "observed": "sex=['female', 'male']"
+  },
+  {
+    "id": "P09",
+    "area": "linkage",
+    "title": "Join on an integer key",
+    "priority": "critical",
+    "status": "supported",
+    "expected": "OMOP-style integer person_id joins",
+    "observed": "src=['P1', 'P2']"
+  },
+  {
+    "id": "P10",
+    "area": "linkage",
+    "title": "Join on a key derived by a transform (FHIR Reference -> id)",
+    "priority": "critical",
+    "status": "gap",
+    "expected": "subject.reference \"Patient/P1\" is reduced to \"P1\" by jsonPath + regex and joined to Patient.id",
+    "observed": "extraction alone: ['P1', 'P2']; with references + joined field: [(None, 'female'), (None, 'male')]. Adding the reference also nulls the extracted key; cross-resource FHIR joins are not possible"
+  },
+  {
+    "id": "P11",
+    "area": "fhir",
+    "title": "FHIR NDJSON (Bulk Data export) with nested elements",
+    "priority": "critical",
+    "status": "workaround",
+    "expected": "one record per resource; nested values (code.coding[0].code, valueQuantity.value) extracted",
+    "observed": "{'loinc': b'718-7', 'value': 13.2}. Works with encodingFormat application/jsonlines + column + jsonPath transform; there is no FHIR encoding format (open PR #883)"
+  },
+  {
+    "id": "P12",
+    "area": "fhir",
+    "title": "Repeating FHIR elements (0..*): select one element or all",
+    "priority": "convenience",
+    "status": "workaround",
+    "expected": "identifier[0].value gives the first identifier; identifier[*].value gives all of them",
+    "observed": "{'$[0].value': 'GenerationError: An error occurred during the streaming generation of the dataset, more specifically during the operation ReadFields(p)', '$[*].value': ['A', 'B'], 'value + isArray': ['A', 'B']}. The jsonPath transform is applied to each array element separately, so index selection on the array is impossible; only all elements can be read"
+  },
+  {
+    "id": "P13",
+    "area": "fhir",
+    "title": "Unnest a FHIR array into one record per element",
+    "priority": "convenience",
+    "status": "gap",
+    "expected": "one record per ImagingStudy.series[*].instance[*] with the study id repeated",
+    "observed": "1 record(s): [{'study': b's1', 'instance_uid': [b'1.2.1']}]. No explode/unnest operation; nested arrays stay inside one record"
+  },
+  {
+    "id": "P14",
+    "area": "imaging",
+    "title": "DICOM pixel data as a typed array",
+    "priority": "critical",
+    "status": "workaround",
+    "expected": "pixels of each instance load as an int16 array with a declared shape",
+    "observed": "{'sc:ImageObject': 'GenerationError: An error occurred during the streaming generation of the dataset, more specifically during the operation ReadFields(r)', 'cr:Int16 + arrayShape': 'list[8][8] of int16'}. Stored values only: RescaleSlope/Intercept are not applied, and sc:ImageObject (the natural type) fails"
+  },
+  {
+    "id": "P15",
+    "area": "imaging",
+    "title": "DICOM header attributes as fields",
+    "priority": "critical",
+    "status": "gap",
+    "expected": "Modality, PatientID, SeriesInstanceUID, PixelSpacing extracted from the DICOM header",
+    "observed": "GenerationError: An error occurred during the streaming generation of the dataset, more specifically during the operation ReadFields(r). The DICOM reader returns only pixel content; attributes need a sidecar table or folder-path regexes"
+  },
+  {
+    "id": "P16",
+    "area": "imaging",
+    "title": "Instance-level imaging records linked to the patient",
+    "priority": "critical",
+    "status": "workaround",
+    "expected": "patient id and study id derived from the file path and usable as keys",
+    "observed": "[{'file': b'0001.dcm', 'n': 1}, {'file': b'0002.dcm', 'n': 2}]. Works through fileProperty + regex on the folder layout, not through DICOM attributes"
+  },
+  {
+    "id": "P17",
+    "area": "omics",
+    "title": "VCF variant files",
+    "priority": "critical",
+    "status": "gap",
+    "expected": "VCF 4.x records load (CHROM, POS, REF, ALT, genotypes)",
+    "observed": "as TSV: ParserError: Error tokenizing data. C error: Expected 1 fields in line 3, saw 8. No VCF (or BAM/CRAM, FASTQ, h5ad, mzML) reader; omics needs a tabular export"
+  },
+  {
+    "id": "P18",
+    "area": "omics",
+    "title": "Long-format omics matrix as a table",
+    "priority": "critical",
+    "status": "supported",
+    "expected": "gene x specimen TPM values load from TSV",
+    "observed": "[{'gene': b'EGFR', 'tpm': 12.5}, {'gene': b'KRAS', 'tpm': 3.1}]"
+  },
+  {
+    "id": "P19",
+    "area": "semantics",
+    "title": "Field-level code system, unit and FHIR mapping",
+    "priority": "convenience",
+    "status": "workaround",
+    "expected": "inDefinedTermSet, unitCode and equivalentProperty on a Field round-trip",
+    "observed": "preserved: ['inDefinedTermSet', 'unitCode', 'equivalentProperty']. Kept as schema.org properties, but no Croissant semantics: loaders ignore units and code systems"
+  },
+  {
+    "id": "P20",
+    "area": "ml",
+    "title": "Split RecordSet as in the spec example",
+    "priority": "convenience",
+    "status": "workaround",
+    "expected": "the cr:Split example of the 1.1 spec (field typed only \"cr:Split\") validates",
+    "observed": "The field does not specify a valid http://mlcommons.org/croissant/dataType, neither does any of its predecesso; adding sc:URL to the field works"
+  },
+  {
+    "id": "P21",
+    "area": "ml",
+    "title": "Patient-level split constraint",
+    "priority": "critical",
+    "status": "gap",
+    "expected": "the metadata can state that all records of one subject belong to the same split, and a loader enforces it",
+    "observed": "Croissant assigns splits per record; there is no subject concept. croissant_ehds.profile.split_leakage checks it on the data, by convention (fields typed sc:Patient)"
+  },
+  {
+    "id": "P22",
+    "area": "integrity",
+    "title": "Checksums verified for local files",
+    "priority": "critical",
+    "status": "supported",
+    "expected": "a wrong sha256 stops loading",
+    "observed": "loading stops: hash of the file is not identical with the reference"
+  },
+  {
+    "id": "P23",
+    "area": "governance",
+    "title": "Data use conditions (DUO via ODRL in usageInfo)",
+    "priority": "critical",
+    "status": "supported",
+    "expected": "an ODRL offer with a DUO purpose constraint is preserved",
+    "observed": "preserved (metadata only; mlcroissant does not evaluate policies)"
+  }
+]

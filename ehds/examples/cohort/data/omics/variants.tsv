@@ -1,0 +1,9 @@
+specimen_id	patient_id	chrom	pos	ref	alt	gene_symbol	hgvs_p	genome_build	genotype
+P0001-spec1	P0001	chr7	55191822	T	G	EGFR	p.Leu858Arg	GRCh38	0/1
+P0003-spec1	P0003	chr12	25245351	C	A	KRAS	p.Gly12Cys	GRCh38	0/1
+P0005-spec1	P0005	chr17	7675088	C	T	TP53	p.Arg175His	GRCh38	0/1
+P0007-spec1	P0007	chr7	55191822	T	G	EGFR	p.Leu858Arg	GRCh38	0/1
+P0007-spec1	P0007	chr17	7675088	C	T	TP53	p.Arg175His	GRCh38	0/1
+P0009-spec1	P0009	chr12	25245351	C	A	KRAS	p.Gly12Cys	GRCh38	0/1
+P0009-spec1	P0009	chr17	7675088	C	T	TP53	p.Arg175His	GRCh38	0/1
+P0011-spec1	P0011	chr17	7675088	C	T	TP53	p.Arg175His	GRCh38	0/1

@@ -1,0 +1,2545 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "description": {
+      "@container": "@language"
+    },
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "name": {
+      "@container": "@language"
+    },
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "adms": "http://www.w3.org/ns/adms#",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "cv": "http://data.europa.eu/m8g/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcatap": "http://data.europa.eu/r5r/",
+    "dpv": "https://w3id.org/dpv#",
+    "dpvpd": "https://w3id.org/dpv/dpv-pd#",
+    "dqv": "http://www.w3.org/ns/dqv#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "geodcatap": "http://data.europa.eu/930/",
+    "healthdcatap": "http://healthdataportal.eu/ns/health#",
+    "oa": "http://www.w3.org/ns/oa#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "spdx": "http://spdx.org/rdf/terms#",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@type": "sc:Dataset",
+  "name": "EHDS synthetic multimodal cohort",
+  "description": "Synthetic cohort of fictional patients described the way a non-public EHDS dataset would be: HL7 FHIR R4 resources (patients, encounters, diagnoses, laboratory results, prescriptions, imaging studies and reports, specimens), CT-like DICOM images, gene expression and somatic variants, and the same cohort in OMOP CDM layout. All records are linked by a pseudonymous patient identifier. Every distribution is a synthetic sample.",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.1",
+    "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR",
+    "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/DICOM",
+    "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/OMOP-CDM"
+  ],
+  "adms:sample": [
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/fhir-patient"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/fhir-encounter"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/fhir-condition"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/fhir-observation"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/fhir-medicationrequest"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/fhir-imagingstudy"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/fhir-diagnosticreport"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/fhir-specimen"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/dicom-files"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/dicom-manifest"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/omics-expression"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/omics-variants"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/omics-variants-vcf"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/omop-person"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/omop-condition-occurrence"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/omop-measurement"
+    },
+    {
+      "@id": "https://example.org/ehds/datasets/synthetic-cohort/patient-splits"
+    }
+  ],
+  "citeAs": "@misc{croissant_ehds_synthetic, title={EHDS-flavoured Croissant: synthetic examples}, year={2026}, url={https://github.com/mlcommons/croissant}}",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "Example University Hospital (fictional)",
+    "url": "https://example.org/hospital"
+  },
+  "datePublished": "2026-11-27",
+  "dcat:contactPoint": {
+    "@type": "vcard:Kind",
+    "vcard:hasEmail": {
+      "@id": "mailto:data-access@example.org"
+    },
+    "vcard:hasURL": {
+      "@id": "https://example.org/ehds/contact"
+    }
+  },
+  "dcat:theme": {
+    "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+  },
+  "dcatap:applicableLegislation": {
+    "@id": "http://data.europa.eu/eli/reg/2025/327/oj"
+  },
+  "dct:accessRights": {
+    "@id": "http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC"
+  },
+  "dct:provenance": {
+    "@type": "dct:ProvenanceStatement",
+    "rdfs:label": "Generated by the croissant-ehds synthetic generator (seeded random numbers). No real person, record or image was used."
+  },
+  "dct:spatial": [
+    {
+      "@id": "http://publications.europa.eu/resource/authority/country/BEL"
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/country/DEU"
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/country/ESP"
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/country/FRA"
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/country/ITA"
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/country/NLD"
+    }
+  ],
+  "dct:type": {
+    "@id": "http://publications.europa.eu/resource/authority/dataset-type/SYNTHETIC_DATA"
+  },
+  "dpv:hasLegalBasis": {
+    "@type": "dpv:LegalBasis",
+    "dct:description": "Secondary use under a data permit issued by a health data access body (EHDS Article 68).",
+    "dct:source": {
+      "@id": "http://data.europa.eu/eli/reg/2025/327/oj"
+    }
+  },
+  "dpv:hasPersonalData": [
+    {
+      "@id": "dpvpd:Age"
+    },
+    {
+      "@id": "dpvpd:Gender"
+    },
+    {
+      "@id": "dpvpd:HealthRecord"
+    },
+    {
+      "@id": "dpvpd:Genetic"
+    }
+  ],
+  "dpv:hasPurpose": {
+    "@type": "dpv:Purpose",
+    "dct:description": "Scientific research related to the health or care sectors, including training, testing and evaluating of algorithms (EHDS Article 53(1)(e))."
+  },
+  "healthdcatap:hasCodingSystem": [
+    {
+      "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/ICD-10"
+    },
+    {
+      "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/SNOMED-CT"
+    },
+    {
+      "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/LOINC"
+    },
+    {
+      "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/ATC"
+    },
+    {
+      "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/UCUM"
+    },
+    {
+      "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/HGNC"
+    },
+    {
+      "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/DICOM-CT"
+    },
+    {
+      "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/OHDSI-VOCAB"
+    }
+  ],
+  "healthdcatap:hdab": {
+    "@type": "foaf:Agent",
+    "cv:contactPoint": {
+      "@type": "cv:ContactPoint",
+      "cv:contactPage": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "cv:email": "hdab@example.org"
+    },
+    "foaf:name": "Example Health Data Access Body (fictional)"
+  },
+  "healthdcatap:healthCategory": [
+    {
+      "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/EHRS"
+    },
+    {
+      "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/HGPD"
+    },
+    {
+      "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/HPML"
+    }
+  ],
+  "healthdcatap:healthTheme": [
+    {
+      "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/health-theme/CANCER_DISEASE"
+    },
+    {
+      "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/health-theme/NONCOMMUNICABLE_DISEASES"
+    }
+  ],
+  "healthdcatap:maxTypicalAge": 83,
+  "healthdcatap:minTypicalAge": 32,
+  "healthdcatap:numberOfRecords": 417,
+  "healthdcatap:numberOfUniqueIndividuals": 12,
+  "healthdcatap:populationCoverage": "Fictional adults with chronic conditions; every second patient has non-small cell lung cancer with imaging and tumour sequencing.",
+  "healthdcatap:retentionPeriod": {
+    "@type": "dct:PeriodOfTime",
+    "dcat:endDate": "2036-11-27",
+    "dcat:startDate": "2026-11-27"
+  },
+  "identifier": "https://example.org/ehds/datasets/synthetic-cohort",
+  "inLanguage": "en",
+  "keywords": [
+    "EHDS",
+    "HealthDCAT-AP",
+    "FHIR",
+    "DICOM",
+    "OMOP",
+    "omics",
+    "multimodal",
+    "synthetic"
+  ],
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "prov:wasGeneratedBy": {
+    "@type": "prov:Activity",
+    "dct:type": {
+      "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/MODELS_SIMULATIONS"
+    },
+    "rdfs:label": "Synthetic data generation"
+  },
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": "Example University Hospital (fictional)",
+    "url": "https://example.org/hospital"
+  },
+  "rai:dataBiases": "Sampling is uniform over a fixed list of conditions and countries and does not reflect any real population.",
+  "rai:dataCollection": "Fully synthetic. Values are drawn from a seeded random generator; no patient data was collected or transformed.",
+  "rai:dataLimitations": "Not clinically realistic. Suitable for testing metadata, loaders and pipelines; unsuitable for training or evaluating clinical models.",
+  "rai:personalSensitiveInformation": "None. The dataset imitates special categories of personal data (health, genetic) but describes no real person.",
+  "temporalCoverage": "2021-01-04/2024-12-31",
+  "url": "https://example.org/ehds/datasets/synthetic-cohort",
+  "usageInfo": {
+    "@type": "odrl:Offer",
+    "@id": "https://example.org/ehds/datasets/synthetic-cohort/policy",
+    "odrl:permission": {
+      "@type": "odrl:Permission",
+      "odrl:action": {
+        "@id": "odrl:use"
+      },
+      "odrl:constraint": {
+        "@type": "odrl:Constraint",
+        "odrl:leftOperand": {
+          "@id": "odrl:purpose"
+        },
+        "odrl:operator": {
+          "@id": "odrl:isA"
+        },
+        "odrl:rightOperand": {
+          "@id": "http://purl.obolibrary.org/obo/DUO_0000006"
+        }
+      }
+    }
+  },
+  "version": "0.1.0",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "fhir-patient",
+      "name": "fhir-patient",
+      "description": "FHIR R4 Patient resources, one JSON document per line.",
+      "conformsTo": {
+        "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR"
+      },
+      "contentSize": "3964 B",
+      "contentUrl": "data/fhir/Patient.ndjson",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "application/jsonlines",
+      "sha256": "03bc7e6afbc5e66852759ac65e7a0a9b55f8ca0748076b4a2715e9440c19433f"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "fhir-encounter",
+      "name": "fhir-encounter",
+      "description": "FHIR R4 Encounter resources.",
+      "conformsTo": {
+        "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR"
+      },
+      "contentSize": "9624 B",
+      "contentUrl": "data/fhir/Encounter.ndjson",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "application/jsonlines",
+      "sha256": "e7bfebc4b87d7c72d1f02d2bb1373b4959156e207ae800d2ce7ed458ca8b0fcf"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "fhir-condition",
+      "name": "fhir-condition",
+      "description": "FHIR R4 Condition resources (ICD-10 and SNOMED CT).",
+      "conformsTo": {
+        "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR"
+      },
+      "contentSize": "23629 B",
+      "contentUrl": "data/fhir/Condition.ndjson",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "application/jsonlines",
+      "sha256": "25f504697e74390f419ec97fc873dc2bf69ec5e6736bbe2c0fd00103610df849"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "fhir-observation",
+      "name": "fhir-observation",
+      "description": "FHIR R4 laboratory Observation resources (LOINC, UCUM).",
+      "conformsTo": {
+        "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR"
+      },
+      "contentSize": "72060 B",
+      "contentUrl": "data/fhir/Observation.ndjson",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "application/jsonlines",
+      "sha256": "47482696e9dad89a3779a05105703413a3ca3e17c2907e74ce5c10c6c93f9c29"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "fhir-medicationrequest",
+      "name": "fhir-medicationrequest",
+      "description": "FHIR R4 MedicationRequest resources (ATC).",
+      "conformsTo": {
+        "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR"
+      },
+      "contentSize": "5938 B",
+      "contentUrl": "data/fhir/MedicationRequest.ndjson",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "application/jsonlines",
+      "sha256": "77e0c8d4a3fc26268d54c76172f6ad7acd815c8380047d81066161411edd7b83"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "fhir-imagingstudy",
+      "name": "fhir-imagingstudy",
+      "description": "FHIR R4 ImagingStudy resources describing the DICOM studies.",
+      "conformsTo": {
+        "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR"
+      },
+      "contentSize": "9088 B",
+      "contentUrl": "data/fhir/ImagingStudy.ndjson",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "application/jsonlines",
+      "sha256": "73790ca06cb26eba7e05dd2997bc869e2199e9124213532688047a2e19ed9a2c"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "fhir-diagnosticreport",
+      "name": "fhir-diagnosticreport",
+      "description": "FHIR R4 DiagnosticReport resources (imaging reports).",
+      "conformsTo": {
+        "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR"
+      },
+      "contentSize": "4314 B",
+      "contentUrl": "data/fhir/DiagnosticReport.ndjson",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "application/jsonlines",
+      "sha256": "d011fc730336d99b1b157515da579792a116893e66ee83614a907eab2178a503"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "fhir-specimen",
+      "name": "fhir-specimen",
+      "description": "FHIR R4 Specimen resources for the sequenced tissue samples.",
+      "conformsTo": {
+        "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/FHIR"
+      },
+      "contentSize": "2424 B",
+      "contentUrl": "data/fhir/Specimen.ndjson",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "application/jsonlines",
+      "sha256": "2f00d6f52c1d6e6a5ca5f5a8d6b8a7bfc953b95ebc55f995a3fe8435b7144358"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "dicom-files",
+      "name": "dicom-files",
+      "description": "CT-like DICOM instances, laid out as <patient>/<study>/<series>/<instance>.dcm.",
+      "conformsTo": {
+        "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/DICOM"
+      },
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "image/dicom",
+      "includes": "data/dicom/*/*/*/*.dcm"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "dicom-manifest",
+      "name": "dicom-manifest",
+      "description": "Sidecar table with one row per DICOM instance and selected header attributes.",
+      "conformsTo": {
+        "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/DICOM"
+      },
+      "contentSize": "5730 B",
+      "contentUrl": "data/imaging/dicom_manifest.csv",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "text/csv",
+      "sha256": "9b6e41181eb03f296d107ee09cd5e6aa5fab5018ca3e3d9de976b1a238a17955"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "omics-expression",
+      "name": "omics-expression",
+      "description": "Gene expression in transcripts per million, one row per specimen and gene.",
+      "contentSize": "2765 B",
+      "contentUrl": "data/omics/expression_tpm.tsv",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "text/tab-separated-values",
+      "sha256": "bb02cfcf007e8c8e1c521df470bfc5b5fd62ebc66e3f718cd9c8dfffa451dcb1"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "omics-variants",
+      "name": "omics-variants",
+      "description": "Somatic variants, one row per specimen and variant (GRCh38).",
+      "contentSize": "594 B",
+      "contentUrl": "data/omics/variants.tsv",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "text/tab-separated-values",
+      "sha256": "bfa4783da3c64dadf36b6fe5e508438ebcf48fa8c280a54c5f7ede8bdf6951da"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "omics-variants-vcf",
+      "name": "omics-variants-vcf",
+      "description": "The same variants as VCF 4.2. Described here but not exposed as a RecordSet: mlcroissant has no VCF reader.",
+      "contentSize": "525 B",
+      "contentUrl": "data/omics/variants.vcf",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "text/x-vcf",
+      "sha256": "7b302cc3244ac1bf5d4d2223ea0390000729edf5add1f0c11ca3cb98b8c95631"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "omop-person",
+      "name": "omop-person",
+      "description": "OMOP CDM v5.4 PERSON table.",
+      "conformsTo": {
+        "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/OMOP-CDM"
+      },
+      "contentSize": "553 B",
+      "contentUrl": "data/omop/person.csv",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "text/csv",
+      "sha256": "2ebc7d181f69dbd23dc42b62d710db14fe76cb940b1e86df0d382e697f977b12"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "omop-condition-occurrence",
+      "name": "omop-condition-occurrence",
+      "description": "OMOP CDM v5.4 CONDITION_OCCURRENCE table.",
+      "conformsTo": {
+        "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/OMOP-CDM"
+      },
+      "contentSize": "888 B",
+      "contentUrl": "data/omop/condition_occurrence.csv",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "text/csv",
+      "sha256": "665fde20d75e09b905cf22c7ac4fc3258ee2d483e42a5f3479ba05a38c829aeb"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "omop-measurement",
+      "name": "omop-measurement",
+      "description": "OMOP CDM v5.4 MEASUREMENT table.",
+      "conformsTo": {
+        "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/standard/OMOP-CDM"
+      },
+      "contentSize": "4266 B",
+      "contentUrl": "data/omop/measurement.csv",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "text/csv",
+      "sha256": "5bd2b9d63cd27ccbcbaa0d896778acb700eb1e4d61f3bc5eb609a86597a7ad0e"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "patient-splits",
+      "name": "patient-splits",
+      "description": "Patient-level assignment to train, validation and test.",
+      "contentSize": "155 B",
+      "contentUrl": "data/cohort/splits.csv",
+      "dcat:accessURL": {
+        "@id": "https://example.org/hdab/apply"
+      },
+      "encodingFormat": "text/csv",
+      "sha256": "0daf408355596692b4c3af2a3b2384e2f5a28871e389600b98332a7ba6e1ee1d"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "split_names",
+      "name": "split_names",
+      "description": "The ML splits used in this dataset.",
+      "dataType": "cr:Split",
+      "key": {
+        "@id": "split_names/name"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "split_names/name",
+          "name": "name",
+          "description": "Name of the split.",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "split_names/url",
+          "name": "url",
+          "description": "Croissant split concept.",
+          "dataType": [
+            "sc:URL",
+            "cr:Split"
+          ]
+        }
+      ],
+      "data": [
+        {
+          "split_names/name": "train",
+          "split_names/url": "http://mlcommons.org/croissant/TrainingSplit"
+        },
+        {
+          "split_names/name": "val",
+          "split_names/url": "http://mlcommons.org/croissant/ValidationSplit"
+        },
+        {
+          "split_names/name": "test",
+          "split_names/url": "http://mlcommons.org/croissant/TestSplit"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "patient_splits",
+      "name": "patient_splits",
+      "description": "Split assignment per patient. All records of a patient belong to the same split.",
+      "key": {
+        "@id": "patient_splits/patient_id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "patient_splits/patient_id",
+          "name": "patient_id",
+          "description": "Pseudonymous patient identifier.",
+          "dataType": [
+            "sc:Text",
+            "sc:Patient"
+          ],
+          "source": {
+            "fileObject": {
+              "@id": "patient-splits"
+            },
+            "extract": {
+              "column": "patient_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "patient_splits/split",
+          "name": "split",
+          "description": "Name of the split the patient belongs to.",
+          "dataType": "sc:Text",
+          "references": {
+            "field": {
+              "@id": "split_names/name"
+            }
+          },
+          "source": {
+            "fileObject": {
+              "@id": "patient-splits"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fhir_patients",
+      "name": "fhir_patients",
+      "description": "One record per FHIR Patient.",
+      "key": {
+        "@id": "fhir_patients/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_patients/id",
+          "name": "id",
+          "description": "Pseudonymous patient identifier (Patient.id).",
+          "dataType": [
+            "sc:Text",
+            "sc:Patient"
+          ],
+          "equivalentProperty": "http://hl7.org/fhir/Patient.id",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-patient"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_patients/gender",
+          "name": "gender",
+          "description": "Administrative gender.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/Patient.gender",
+          "inDefinedTermSet": {
+            "@id": "http://hl7.org/fhir/administrative-gender"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "fhir-patient"
+            },
+            "extract": {
+              "column": "gender"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_patients/birth_date",
+          "name": "birth_date",
+          "description": "Date of birth.",
+          "dataType": "sc:Date",
+          "equivalentProperty": "http://hl7.org/fhir/Patient.birthDate",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-patient"
+            },
+            "extract": {
+              "column": "birthDate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_patients/countries",
+          "name": "countries",
+          "description": "Countries of residence, ISO 3166-1 alpha-2; one per Patient.address.",
+          "arrayShape": "-1",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/Address.country",
+          "inDefinedTermSet": {
+            "@id": "urn:iso:std:iso:3166"
+          },
+          "isArray": true,
+          "source": {
+            "fileObject": {
+              "@id": "fhir-patient"
+            },
+            "extract": {
+              "column": "address"
+            },
+            "transform": {
+              "jsonPath": "country"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fhir_encounters",
+      "name": "fhir_encounters",
+      "description": "One record per FHIR Encounter.",
+      "key": {
+        "@id": "fhir_encounters/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_encounters/id",
+          "name": "id",
+          "description": "Encounter identifier.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/Encounter.id",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-encounter"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_encounters/patient_id",
+          "name": "patient_id",
+          "description": "Patient the encounter belongs to.",
+          "dataType": [
+            "sc:Text",
+            "sc:Patient"
+          ],
+          "equivalentProperty": "http://hl7.org/fhir/Reference.reference",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-encounter"
+            },
+            "extract": {
+              "column": "subject"
+            },
+            "transform": [
+              {
+                "jsonPath": "reference"
+              },
+              {
+                "regex": "^Patient/(.+)$"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_encounters/class_code",
+          "name": "class_code",
+          "description": "Encounter class (AMB ambulatory, IMP inpatient).",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/Encounter.class",
+          "inDefinedTermSet": {
+            "@id": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "fhir-encounter"
+            },
+            "extract": {
+              "column": "class"
+            },
+            "transform": {
+              "jsonPath": "code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_encounters/period_start",
+          "name": "period_start",
+          "description": "Start of the encounter.",
+          "dataType": "sc:DateTime",
+          "equivalentProperty": "http://hl7.org/fhir/Period.start",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-encounter"
+            },
+            "extract": {
+              "column": "period"
+            },
+            "transform": {
+              "jsonPath": "start"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_encounters/period_end",
+          "name": "period_end",
+          "description": "End of the encounter.",
+          "dataType": "sc:DateTime",
+          "equivalentProperty": "http://hl7.org/fhir/Period.end",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-encounter"
+            },
+            "extract": {
+              "column": "period"
+            },
+            "transform": {
+              "jsonPath": "end"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fhir_conditions",
+      "name": "fhir_conditions",
+      "description": "One record per FHIR Condition (diagnosis).",
+      "key": {
+        "@id": "fhir_conditions/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_conditions/id",
+          "name": "id",
+          "description": "Condition identifier.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/Condition.id",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-condition"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_conditions/patient_id",
+          "name": "patient_id",
+          "description": "Patient the condition belongs to.",
+          "dataType": [
+            "sc:Text",
+            "sc:Patient"
+          ],
+          "equivalentProperty": "http://hl7.org/fhir/Reference.reference",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-condition"
+            },
+            "extract": {
+              "column": "subject"
+            },
+            "transform": [
+              {
+                "jsonPath": "reference"
+              },
+              {
+                "regex": "^Patient/(.+)$"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_conditions/encounter_id",
+          "name": "encounter_id",
+          "description": "Encounter at which the condition was recorded.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/Reference.reference",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-condition"
+            },
+            "extract": {
+              "column": "encounter"
+            },
+            "transform": [
+              {
+                "jsonPath": "reference"
+              },
+              {
+                "regex": "^Encounter/(.+)$"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_conditions/icd10_code",
+          "name": "icd10_code",
+          "description": "Diagnosis as ICD-10 code (first coding).",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/Condition.code",
+          "inDefinedTermSet": {
+            "@id": "http://hl7.org/fhir/sid/icd-10"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "fhir-condition"
+            },
+            "extract": {
+              "column": "code"
+            },
+            "transform": {
+              "jsonPath": "coding[0].code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_conditions/snomed_code",
+          "name": "snomed_code",
+          "description": "Diagnosis as SNOMED CT code (second coding).",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/Condition.code",
+          "inDefinedTermSet": {
+            "@id": "http://snomed.info/sct"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "fhir-condition"
+            },
+            "extract": {
+              "column": "code"
+            },
+            "transform": {
+              "jsonPath": "coding[1].code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_conditions/display",
+          "name": "display",
+          "description": "Human-readable diagnosis.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/CodeableConcept.text",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-condition"
+            },
+            "extract": {
+              "column": "code"
+            },
+            "transform": {
+              "jsonPath": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_conditions/onset",
+          "name": "onset",
+          "description": "Onset of the condition.",
+          "dataType": "sc:Date",
+          "equivalentProperty": "http://hl7.org/fhir/Condition.onsetDateTime",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-condition"
+            },
+            "extract": {
+              "column": "onsetDateTime"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fhir_observations",
+      "name": "fhir_observations",
+      "description": "One record per FHIR laboratory Observation.",
+      "key": {
+        "@id": "fhir_observations/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_observations/id",
+          "name": "id",
+          "description": "Observation identifier.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/Observation.id",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-observation"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_observations/patient_id",
+          "name": "patient_id",
+          "description": "Patient the observation belongs to.",
+          "dataType": [
+            "sc:Text",
+            "sc:Patient"
+          ],
+          "equivalentProperty": "http://hl7.org/fhir/Reference.reference",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-observation"
+            },
+            "extract": {
+              "column": "subject"
+            },
+            "transform": [
+              {
+                "jsonPath": "reference"
+              },
+              {
+                "regex": "^Patient/(.+)$"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_observations/encounter_id",
+          "name": "encounter_id",
+          "description": "Encounter at which the sample was taken.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/Reference.reference",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-observation"
+            },
+            "extract": {
+              "column": "encounter"
+            },
+            "transform": [
+              {
+                "jsonPath": "reference"
+              },
+              {
+                "regex": "^Encounter/(.+)$"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_observations/loinc_code",
+          "name": "loinc_code",
+          "description": "Laboratory test as LOINC code.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/Observation.code",
+          "inDefinedTermSet": {
+            "@id": "http://loinc.org"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "fhir-observation"
+            },
+            "extract": {
+              "column": "code"
+            },
+            "transform": {
+              "jsonPath": "coding[0].code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_observations/display",
+          "name": "display",
+          "description": "Human-readable test name.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/CodeableConcept.text",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-observation"
+            },
+            "extract": {
+              "column": "code"
+            },
+            "transform": {
+              "jsonPath": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_observations/effective",
+          "name": "effective",
+          "description": "Clinically relevant time of the observation.",
+          "dataType": "sc:DateTime",
+          "equivalentProperty": "http://hl7.org/fhir/Observation.effectiveDateTime",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-observation"
+            },
+            "extract": {
+              "column": "effectiveDateTime"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_observations/value",
+          "name": "value",
+          "description": "Numeric result, in the unit given by `unit`.",
+          "dataType": "sc:Float",
+          "equivalentProperty": "http://hl7.org/fhir/Quantity.value",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-observation"
+            },
+            "extract": {
+              "column": "valueQuantity"
+            },
+            "transform": {
+              "jsonPath": "value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_observations/unit",
+          "name": "unit",
+          "description": "Unit of the result as UCUM code.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/Quantity.code",
+          "inDefinedTermSet": {
+            "@id": "http://unitsofmeasure.org"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "fhir-observation"
+            },
+            "extract": {
+              "column": "valueQuantity"
+            },
+            "transform": {
+              "jsonPath": "code"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fhir_medication_requests",
+      "name": "fhir_medication_requests",
+      "description": "One record per FHIR MedicationRequest (prescription).",
+      "key": {
+        "@id": "fhir_medication_requests/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_medication_requests/id",
+          "name": "id",
+          "description": "MedicationRequest identifier.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/MedicationRequest.id",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-medicationrequest"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_medication_requests/patient_id",
+          "name": "patient_id",
+          "description": "Patient the prescription is for.",
+          "dataType": [
+            "sc:Text",
+            "sc:Patient"
+          ],
+          "equivalentProperty": "http://hl7.org/fhir/Reference.reference",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-medicationrequest"
+            },
+            "extract": {
+              "column": "subject"
+            },
+            "transform": [
+              {
+                "jsonPath": "reference"
+              },
+              {
+                "regex": "^Patient/(.+)$"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_medication_requests/atc_code",
+          "name": "atc_code",
+          "description": "Prescribed substance as ATC code.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/MedicationRequest.medicationCodeableConcept",
+          "inDefinedTermSet": {
+            "@id": "http://www.whocc.no/atc"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "fhir-medicationrequest"
+            },
+            "extract": {
+              "column": "medicationCodeableConcept"
+            },
+            "transform": {
+              "jsonPath": "coding[0].code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_medication_requests/display",
+          "name": "display",
+          "description": "Name of the prescribed substance.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/CodeableConcept.text",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-medicationrequest"
+            },
+            "extract": {
+              "column": "medicationCodeableConcept"
+            },
+            "transform": {
+              "jsonPath": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_medication_requests/authored_on",
+          "name": "authored_on",
+          "description": "When the prescription was written.",
+          "dataType": "sc:DateTime",
+          "equivalentProperty": "http://hl7.org/fhir/MedicationRequest.authoredOn",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-medicationrequest"
+            },
+            "extract": {
+              "column": "authoredOn"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fhir_imaging_studies",
+      "name": "fhir_imaging_studies",
+      "description": "One record per FHIR ImagingStudy. Series and instances are nested arrays in FHIR and are not unnested here; use `dicom_instances` for instance-level records.",
+      "key": {
+        "@id": "fhir_imaging_studies/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_imaging_studies/id",
+          "name": "id",
+          "description": "ImagingStudy identifier; also the study folder name below data/dicom.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/ImagingStudy.id",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-imagingstudy"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_imaging_studies/patient_id",
+          "name": "patient_id",
+          "description": "Patient who was imaged.",
+          "dataType": [
+            "sc:Text",
+            "sc:Patient"
+          ],
+          "equivalentProperty": "http://hl7.org/fhir/Reference.reference",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-imagingstudy"
+            },
+            "extract": {
+              "column": "subject"
+            },
+            "transform": [
+              {
+                "jsonPath": "reference"
+              },
+              {
+                "regex": "^Patient/(.+)$"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_imaging_studies/study_instance_uids",
+          "name": "study_instance_uids",
+          "description": "DICOM Study Instance UIDs; one per ImagingStudy.identifier.",
+          "arrayShape": "-1",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/ImagingStudy.identifier",
+          "isArray": true,
+          "source": {
+            "fileObject": {
+              "@id": "fhir-imagingstudy"
+            },
+            "extract": {
+              "column": "identifier"
+            },
+            "transform": [
+              {
+                "jsonPath": "value"
+              },
+              {
+                "regex": "^urn:oid:(.+)$"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_imaging_studies/modalities",
+          "name": "modalities",
+          "description": "Modalities as DICOM codes.",
+          "arrayShape": "-1",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/ImagingStudy.modality",
+          "inDefinedTermSet": {
+            "@id": "http://dicom.nema.org/resources/ontology/DCM"
+          },
+          "isArray": true,
+          "source": {
+            "fileObject": {
+              "@id": "fhir-imagingstudy"
+            },
+            "extract": {
+              "column": "modality"
+            },
+            "transform": {
+              "jsonPath": "code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_imaging_studies/started",
+          "name": "started",
+          "description": "When the study started.",
+          "dataType": "sc:DateTime",
+          "equivalentProperty": "http://hl7.org/fhir/ImagingStudy.started",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-imagingstudy"
+            },
+            "extract": {
+              "column": "started"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_imaging_studies/number_of_instances",
+          "name": "number_of_instances",
+          "description": "Number of DICOM instances in the study.",
+          "dataType": "sc:Integer",
+          "equivalentProperty": "http://hl7.org/fhir/ImagingStudy.numberOfInstances",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-imagingstudy"
+            },
+            "extract": {
+              "column": "numberOfInstances"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fhir_diagnostic_reports",
+      "name": "fhir_diagnostic_reports",
+      "description": "One record per FHIR DiagnosticReport (imaging report).",
+      "key": {
+        "@id": "fhir_diagnostic_reports/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_diagnostic_reports/id",
+          "name": "id",
+          "description": "DiagnosticReport identifier.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/DiagnosticReport.id",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-diagnosticreport"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_diagnostic_reports/patient_id",
+          "name": "patient_id",
+          "description": "Patient the report is about.",
+          "dataType": [
+            "sc:Text",
+            "sc:Patient"
+          ],
+          "equivalentProperty": "http://hl7.org/fhir/Reference.reference",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-diagnosticreport"
+            },
+            "extract": {
+              "column": "subject"
+            },
+            "transform": [
+              {
+                "jsonPath": "reference"
+              },
+              {
+                "regex": "^Patient/(.+)$"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_diagnostic_reports/imaging_study_ids",
+          "name": "imaging_study_ids",
+          "description": "ImagingStudy resources the report describes.",
+          "arrayShape": "-1",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/DiagnosticReport.imagingStudy",
+          "isArray": true,
+          "source": {
+            "fileObject": {
+              "@id": "fhir-diagnosticreport"
+            },
+            "extract": {
+              "column": "imagingStudy"
+            },
+            "transform": [
+              {
+                "jsonPath": "reference"
+              },
+              {
+                "regex": "^ImagingStudy/(.+)$"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_diagnostic_reports/effective",
+          "name": "effective",
+          "description": "Clinically relevant time of the report.",
+          "dataType": "sc:DateTime",
+          "equivalentProperty": "http://hl7.org/fhir/DiagnosticReport.effectiveDateTime",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-diagnosticreport"
+            },
+            "extract": {
+              "column": "effectiveDateTime"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_diagnostic_reports/conclusion",
+          "name": "conclusion",
+          "description": "Free-text conclusion of the report.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/DiagnosticReport.conclusion",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-diagnosticreport"
+            },
+            "extract": {
+              "column": "conclusion"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fhir_specimens",
+      "name": "fhir_specimens",
+      "description": "One record per FHIR Specimen.",
+      "key": {
+        "@id": "fhir_specimens/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_specimens/id",
+          "name": "id",
+          "description": "Specimen identifier.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/Specimen.id",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-specimen"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_specimens/patient_id",
+          "name": "patient_id",
+          "description": "Patient the specimen was taken from.",
+          "dataType": [
+            "sc:Text",
+            "sc:Patient"
+          ],
+          "equivalentProperty": "http://hl7.org/fhir/Reference.reference",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-specimen"
+            },
+            "extract": {
+              "column": "subject"
+            },
+            "transform": [
+              {
+                "jsonPath": "reference"
+              },
+              {
+                "regex": "^Patient/(.+)$"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_specimens/type_code",
+          "name": "type_code",
+          "description": "Specimen type as SNOMED CT code.",
+          "dataType": "sc:Text",
+          "equivalentProperty": "http://hl7.org/fhir/Specimen.type",
+          "inDefinedTermSet": {
+            "@id": "http://snomed.info/sct"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "fhir-specimen"
+            },
+            "extract": {
+              "column": "type"
+            },
+            "transform": {
+              "jsonPath": "coding[0].code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fhir_specimens/collected",
+          "name": "collected",
+          "description": "When the specimen was collected.",
+          "dataType": "sc:DateTime",
+          "equivalentProperty": "http://hl7.org/fhir/Specimen.collection.collectedDateTime",
+          "source": {
+            "fileObject": {
+              "@id": "fhir-specimen"
+            },
+            "extract": {
+              "column": "collection"
+            },
+            "transform": {
+              "jsonPath": "collectedDateTime"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "dicom_manifest",
+      "name": "dicom_manifest",
+      "description": "One record per DICOM instance, read from the sidecar table.",
+      "key": {
+        "@id": "dicom_manifest/file"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_manifest/file",
+          "name": "file",
+          "description": "Path of the instance below data/dicom.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dicom-manifest"
+            },
+            "extract": {
+              "column": "file"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_manifest/patient_id",
+          "name": "patient_id",
+          "description": "Patient who was imaged (DICOM PatientID).",
+          "dataType": [
+            "sc:Text",
+            "sc:Patient"
+          ],
+          "source": {
+            "fileObject": {
+              "@id": "dicom-manifest"
+            },
+            "extract": {
+              "column": "patient_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_manifest/study_id",
+          "name": "study_id",
+          "description": "Identifier of the FHIR ImagingStudy.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dicom-manifest"
+            },
+            "extract": {
+              "column": "study_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_manifest/study_instance_uid",
+          "name": "study_instance_uid",
+          "description": "DICOM Study Instance UID.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dicom-manifest"
+            },
+            "extract": {
+              "column": "study_instance_uid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_manifest/series_instance_uid",
+          "name": "series_instance_uid",
+          "description": "DICOM Series Instance UID.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dicom-manifest"
+            },
+            "extract": {
+              "column": "series_instance_uid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_manifest/sop_instance_uid",
+          "name": "sop_instance_uid",
+          "description": "DICOM SOP Instance UID.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dicom-manifest"
+            },
+            "extract": {
+              "column": "sop_instance_uid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_manifest/modality",
+          "name": "modality",
+          "description": "DICOM Modality.",
+          "dataType": "sc:Text",
+          "inDefinedTermSet": {
+            "@id": "http://dicom.nema.org/resources/ontology/DCM"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "dicom-manifest"
+            },
+            "extract": {
+              "column": "modality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_manifest/instance_number",
+          "name": "instance_number",
+          "description": "Position of the instance within its series.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "dicom-manifest"
+            },
+            "extract": {
+              "column": "instance_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_manifest/slice_location_mm",
+          "name": "slice_location_mm",
+          "description": "Slice location along the patient axis.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "dicom-manifest"
+            },
+            "extract": {
+              "column": "slice_location_mm"
+            }
+          },
+          "unitCode": "ucum:mm"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_manifest/pixel_spacing_mm",
+          "name": "pixel_spacing_mm",
+          "description": "In-plane pixel spacing.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "dicom-manifest"
+            },
+            "extract": {
+              "column": "pixel_spacing_mm"
+            }
+          },
+          "unitCode": "ucum:mm"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_manifest/rescale_slope",
+          "name": "rescale_slope",
+          "description": "Slope m of HU = m * stored value + b.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "dicom-manifest"
+            },
+            "extract": {
+              "column": "rescale_slope"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_manifest/rescale_intercept",
+          "name": "rescale_intercept",
+          "description": "Intercept b of HU = m * stored value + b.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "dicom-manifest"
+            },
+            "extract": {
+              "column": "rescale_intercept"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "dicom_instances",
+      "name": "dicom_instances",
+      "description": "One record per DICOM file. Keys are taken from the folder layout because mlcroissant cannot read DICOM header attributes; `file` matches `dicom_manifest/file`, which carries those attributes.",
+      "key": {
+        "@id": "dicom_instances/file"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_instances/file",
+          "name": "file",
+          "description": "Path of the instance below data/dicom.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "dicom-files"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "^data/dicom/(.+)$"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_instances/patient_id",
+          "name": "patient_id",
+          "description": "Patient who was imaged (first folder level).",
+          "dataType": [
+            "sc:Text",
+            "sc:Patient"
+          ],
+          "source": {
+            "fileSet": {
+              "@id": "dicom-files"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "^data/dicom/([^/]+)/.+$"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_instances/study_id",
+          "name": "study_id",
+          "description": "Identifier of the FHIR ImagingStudy (second folder level).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "dicom-files"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "^data/dicom/[^/]+/([^/]+)/.+$"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_instances/instance_number",
+          "name": "instance_number",
+          "description": "Position of the instance within its series (file name).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "dicom-files"
+            },
+            "extract": {
+              "fileProperty": "fullpath"
+            },
+            "transform": {
+              "regex": "^.*/0*([0-9]+)\\.dcm$"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dicom_instances/pixels",
+          "name": "pixels",
+          "description": "Stored pixel values (not rescaled to Hounsfield units).",
+          "arrayShape": "32,32",
+          "dataType": "cr:Int16",
+          "isArray": true,
+          "source": {
+            "fileSet": {
+              "@id": "dicom-files"
+            },
+            "extract": {
+              "fileProperty": "content"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "omics_expression",
+      "name": "omics_expression",
+      "description": "Gene expression, one record per specimen and gene.",
+      "key": [
+        {
+          "@id": "omics_expression/specimen_id"
+        },
+        {
+          "@id": "omics_expression/gene_symbol"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "omics_expression/specimen_id",
+          "name": "specimen_id",
+          "description": "Specimen that was sequenced.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omics-expression"
+            },
+            "extract": {
+              "column": "specimen_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omics_expression/patient_id",
+          "name": "patient_id",
+          "description": "Patient the specimen was taken from.",
+          "dataType": [
+            "sc:Text",
+            "sc:Patient"
+          ],
+          "source": {
+            "fileObject": {
+              "@id": "omics-expression"
+            },
+            "extract": {
+              "column": "patient_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omics_expression/gene_symbol",
+          "name": "gene_symbol",
+          "description": "HGNC gene symbol.",
+          "dataType": "sc:Text",
+          "inDefinedTermSet": {
+            "@id": "http://www.genenames.org"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "omics-expression"
+            },
+            "extract": {
+              "column": "gene_symbol"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omics_expression/ensembl_gene_id",
+          "name": "ensembl_gene_id",
+          "description": "Ensembl gene identifier.",
+          "dataType": "sc:Text",
+          "inDefinedTermSet": {
+            "@id": "http://www.ensembl.org"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "omics-expression"
+            },
+            "extract": {
+              "column": "ensembl_gene_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omics_expression/tpm",
+          "name": "tpm",
+          "description": "Expression in transcripts per million.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omics-expression"
+            },
+            "extract": {
+              "column": "tpm"
+            }
+          },
+          "unitText": "TPM"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "omics_variants",
+      "name": "omics_variants",
+      "description": "Somatic variants, one record per specimen and variant.",
+      "key": [
+        {
+          "@id": "omics_variants/specimen_id"
+        },
+        {
+          "@id": "omics_variants/chrom"
+        },
+        {
+          "@id": "omics_variants/pos"
+        },
+        {
+          "@id": "omics_variants/alt"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "omics_variants/specimen_id",
+          "name": "specimen_id",
+          "description": "Specimen that was sequenced.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omics-variants"
+            },
+            "extract": {
+              "column": "specimen_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omics_variants/patient_id",
+          "name": "patient_id",
+          "description": "Patient the specimen was taken from.",
+          "dataType": [
+            "sc:Text",
+            "sc:Patient"
+          ],
+          "source": {
+            "fileObject": {
+              "@id": "omics-variants"
+            },
+            "extract": {
+              "column": "patient_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omics_variants/chrom",
+          "name": "chrom",
+          "description": "Chromosome.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omics-variants"
+            },
+            "extract": {
+              "column": "chrom"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omics_variants/pos",
+          "name": "pos",
+          "description": "1-based position on the reference genome.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "omics-variants"
+            },
+            "extract": {
+              "column": "pos"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omics_variants/ref",
+          "name": "ref",
+          "description": "Reference allele.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omics-variants"
+            },
+            "extract": {
+              "column": "ref"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omics_variants/alt",
+          "name": "alt",
+          "description": "Alternate allele.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omics-variants"
+            },
+            "extract": {
+              "column": "alt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omics_variants/gene_symbol",
+          "name": "gene_symbol",
+          "description": "HGNC gene symbol.",
+          "dataType": "sc:Text",
+          "inDefinedTermSet": {
+            "@id": "http://www.genenames.org"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "omics-variants"
+            },
+            "extract": {
+              "column": "gene_symbol"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omics_variants/hgvs_p",
+          "name": "hgvs_p",
+          "description": "Protein change in HGVS notation.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omics-variants"
+            },
+            "extract": {
+              "column": "hgvs_p"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omics_variants/genome_build",
+          "name": "genome_build",
+          "description": "Reference genome assembly.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omics-variants"
+            },
+            "extract": {
+              "column": "genome_build"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "omop_person",
+      "name": "omop_person",
+      "description": "OMOP CDM PERSON, one record per person.",
+      "key": {
+        "@id": "omop_person/person_id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "omop_person/person_id",
+          "name": "person_id",
+          "description": "OMOP person identifier.",
+          "dataType": [
+            "sc:Integer",
+            "sc:Patient"
+          ],
+          "source": {
+            "fileObject": {
+              "@id": "omop-person"
+            },
+            "extract": {
+              "column": "person_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omop_person/gender_concept_id",
+          "name": "gender_concept_id",
+          "description": "OMOP standard concept for gender.",
+          "dataType": "sc:Integer",
+          "inDefinedTermSet": {
+            "@id": "https://athena.ohdsi.org"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "omop-person"
+            },
+            "extract": {
+              "column": "gender_concept_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omop_person/year_of_birth",
+          "name": "year_of_birth",
+          "description": "Year of birth.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "omop-person"
+            },
+            "extract": {
+              "column": "year_of_birth"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omop_person/person_source_value",
+          "name": "person_source_value",
+          "description": "Patient identifier in the source data (FHIR Patient.id).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "omop-person"
+            },
+            "extract": {
+              "column": "person_source_value"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "omop_condition_occurrence",
+      "name": "omop_condition_occurrence",
+      "description": "OMOP CDM CONDITION_OCCURRENCE with the source patient identifier joined in.",
+      "key": {
+        "@id": "omop_condition_occurrence/condition_occurrence_id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "omop_condition_occurrence/condition_occurrence_id",
+          "name": "condition_occurrence_id",
+          "description": "Identifier of the condition record.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "omop-condition-occurrence"
+            },
+            "extract": {
+              "column": "condition_occurrence_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omop_condition_occurrence/person_id",
+          "name": "person_id",
+          "description": "Person the condition belongs to.",
+          "dataType": [
+            "sc:Integer",
+            "sc:Patient"
+          ],
+          "references": {
+            "field": {
+              "@id": "omop_person/person_id"
+            }
+          },
+          "source": {
+            "fileObject": {
+              "@id": "omop-condition-occurrence"
+            },
+            "extract": {
+              "column": "person_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omop_condition_occurrence/condition_concept_id",
+          "name": "condition_concept_id",
+          "description": "OMOP standard concept (0 = unmapped).",
+          "dataType": "sc:Integer",
+          "inDefinedTermSet": {
+            "@id": "https://athena.ohdsi.org"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "omop-condition-occurrence"
+            },
+            "extract": {
+              "column": "condition_concept_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omop_condition_occurrence/condition_start_date",
+          "name": "condition_start_date",
+          "description": "Start date of the condition.",
+          "dataType": "sc:Date",
+          "source": {
+            "fileObject": {
+              "@id": "omop-condition-occurrence"
+            },
+            "extract": {
+              "column": "condition_start_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omop_condition_occurrence/condition_source_value",
+          "name": "condition_source_value",
+          "description": "Diagnosis code in the source data (ICD-10).",
+          "dataType": "sc:Text",
+          "inDefinedTermSet": {
+            "@id": "http://hl7.org/fhir/sid/icd-10"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "omop-condition-occurrence"
+            },
+            "extract": {
+              "column": "condition_source_value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omop_condition_occurrence/person_source_value",
+          "name": "person_source_value",
+          "description": "Patient identifier in the source data.",
+          "dataType": "sc:Text",
+          "source": {
+            "field": {
+              "@id": "omop_person/person_source_value"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "omop_measurement",
+      "name": "omop_measurement",
+      "description": "OMOP CDM MEASUREMENT (laboratory results).",
+      "key": {
+        "@id": "omop_measurement/measurement_id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "omop_measurement/measurement_id",
+          "name": "measurement_id",
+          "description": "Identifier of the measurement record.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "omop-measurement"
+            },
+            "extract": {
+              "column": "measurement_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omop_measurement/person_id",
+          "name": "person_id",
+          "description": "Person the measurement belongs to.",
+          "dataType": [
+            "sc:Integer",
+            "sc:Patient"
+          ],
+          "source": {
+            "fileObject": {
+              "@id": "omop-measurement"
+            },
+            "extract": {
+              "column": "person_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omop_measurement/measurement_date",
+          "name": "measurement_date",
+          "description": "Date of the measurement.",
+          "dataType": "sc:Date",
+          "source": {
+            "fileObject": {
+              "@id": "omop-measurement"
+            },
+            "extract": {
+              "column": "measurement_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omop_measurement/value_as_number",
+          "name": "value_as_number",
+          "description": "Numeric result, in the unit given by `unit_source_value`.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "omop-measurement"
+            },
+            "extract": {
+              "column": "value_as_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omop_measurement/unit_source_value",
+          "name": "unit_source_value",
+          "description": "Unit of the result as UCUM code.",
+          "dataType": "sc:Text",
+          "inDefinedTermSet": {
+            "@id": "http://unitsofmeasure.org"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "omop-measurement"
+            },
+            "extract": {
+              "column": "unit_source_value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "omop_measurement/measurement_source_value",
+          "name": "measurement_source_value",
+          "description": "Laboratory test in the source data (LOINC).",
+          "dataType": "sc:Text",
+          "inDefinedTermSet": {
+            "@id": "http://loinc.org"
+          },
+          "source": {
+            "fileObject": {
+              "@id": "omop-measurement"
+            },
+            "extract": {
+              "column": "measurement_source_value"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
