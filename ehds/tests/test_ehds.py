@@ -132,9 +132,23 @@ def test_missing_mandatory_property_is_reported(cohort, prop):
     assert not report.conforms
 
 
-def test_minimal_export_conforms(tmp_path):
-    report = healthdcat.validate(healthdcat.to_healthdcat(build.minimal(tmp_path)))
+@pytest.mark.parametrize("level", ["PUBLIC", "RESTRICTED", "NON_PUBLIC"])
+def test_minimal_export_conforms_at_every_access_level(tmp_path, level):
+    meta = build.minimal(tmp_path)
+    meta["dct:accessRights"] = {"@id": f"http://publications.europa.eu/resource/authority/access-right/{level}"}
+    report = healthdcat.validate(healthdcat.to_healthdcat(meta), level)
     assert report.conforms, report.violations
+
+
+def test_public_data_needs_fewer_properties(tmp_path):
+    meta = build.minimal(tmp_path)
+    for key in ("dct:provenance", "dcat:contactPoint", "dct:type", "keywords", "rai:dataCollection"):
+        meta.pop(key, None)
+    meta["dct:accessRights"] = {"@id": "http://publications.europa.eu/resource/authority/access-right/PUBLIC"}
+    graph = healthdcat.to_healthdcat(meta)
+    assert healthdcat.validate(graph, "PUBLIC").conforms
+    paths = {v.path for v in healthdcat.validate(graph, "NON_PUBLIC").violations}
+    assert {"dcat:contactPoint", "dcat:keyword", "dct:provenance", "dct:type"} <= paths
 
 
 # ---- scorecard ---------------------------------------------------------------------

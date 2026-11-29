@@ -9,7 +9,8 @@ Evidence: the code in this folder. Every claim marked `Pnn` is a probe in
 
 Croissant 1.1 can already **describe** an EHDS dataset. A Croissant file with
 14 added properties (8 of them mandatory) produces a HealthDCAT-AP Release 8 record that passes
-the Commission's own SHACL shapes for non-public data. Croissant also supplies
+the Commission's own SHACL shapes for non-public data, and for restricted and public data
+too (see [Access levels](#access-levels-non-public-restricted-public)). Croissant also supplies
 something a catalogue record does not have on its own: the variable dictionary
 (`healthdcatap:hasVariables`) is derived from the same declarations that load the
 data, so the catalogue cannot drift from the data.
@@ -128,6 +129,60 @@ specification, `mlcroissant`, or the EHDS profile as a convention.
 - **Consent.** Per-record consent or opt-out (EHDS Article 71) as a filterable
   field, using DPV terms.
 
+## Access levels: non-public, restricted, public
+
+HealthDCAT-AP classifies every dataset by who can access the **data**. The catalogue
+entry itself is always public; that is its purpose under EHDS Article 77.
+
+| Level | Definition (HealthDCAT-AP Release 8) | Typical examples |
+|---|---|---|
+| Non-public | "Personal health data not openly accessible, available only through a Health Data Access Body under EHDS rules." | EHRs, claims, registries, biobank and genomic data about identifiable or pseudonymised people |
+| Restricted | "Non-personal health data accessible only under specific conditions (e.g. licence, registration, agreement)." | Anonymised datasets under a data use agreement |
+| Public | "Non-personal health data openly accessible to everyone, without restrictions (e.g. open data)." | Aggregated statistics, open anonymised or synthetic datasets |
+
+What decides the level is whether the data is personal. Pseudonymised data remains
+personal data under the GDPR, so pseudonymised patient records are non-public.
+
+**Hospitals and insurers.** As health data holders, they provide data in the Article 51
+categories, such as EHRs (`EHRS`) and claims and reimbursement data (`HRAD`). This
+data is about individual patients and is therefore **non-public**:
+
+- data users get access only with a data permit, inside a secure processing
+  environment, or receive anonymised statistics through a data request;
+- the dataset description is public in the national and EU catalogues.
+
+Aggregated figures the same organisations publish, such as utilisation or costs per
+region (`NRPE`), can be restricted or public. The examples in this folder are
+therefore described as non-public.
+
+**Validation per level.** In the Release 8 shapes, the public and restricted rules
+are identical. They require 8 dataset properties:
+
+- `accessRights`, `applicableLegislation`, `theme`, `identifier`;
+- `distribution`, `hasStructuredData`, `hdab`, `healthCategory`.
+
+Non-public data requires 4 more: `contactPoint`, `keyword`, `provenance` and `type`.
+Even open data has to name a health data access body. Two checks confirm this:
+
+- the minimal example passes at all three levels;
+- a file without the 4 extra properties passes as public, but fails as non-public on
+  exactly those 4 (and on the access-rights value).
+
+**Fit-gap for public and restricted data.** Croissant fits better than for
+non-public data:
+
+| Gap | Non-public data | Public data |
+|---|---|---|
+| Catalogue record | Works; 8 properties added to the Croissant core | Works; 5 properties added |
+| C6, files reachable only after a permit | Critical | Does not apply: public files have URLs and checksums, so download, integrity check and loading work as for any Croissant dataset |
+| C7, patient-level splits | Critical | Does not apply to aggregated data; still needed for anonymised record-level data |
+| C1, lost leading zeros | Critical | Still critical: public statistics use zero-padded codes, such as municipality and postal codes (`01001`) |
+| C2–C5, FHIR joins, DICOM headers, omics readers | Critical | Critical only for open releases in those formats, such as open imaging collections; aggregated statistics are mostly CSV or Parquet, which Croissant handles well |
+
+For public data, Croissant covers the whole path: catalogue entry, download, integrity
+check and loading. The remaining fixes are C1 and, for open imaging or omics
+releases, C4 and C5.
+
 ## Proposal: an EHDS profile of Croissant
 
 A profile is a set of conventions plus a checker, not a spec change. It can be
@@ -184,6 +239,82 @@ Suggested order of work for the BioCroissant group:
 5. **The EHDS profile.** Publish it as a BioCroissant document, with this checker
    and the HealthDCAT-AP export as reference implementation.
 
+## Value for data users and patients
+
+This section separates what works today from what four small modules would add.
+"Works today" rests on the probes and tests in this folder. The modules are
+proposals and have not been built.
+
+### Works today
+
+**For data users:**
+
+- **One file to find, judge and load the data.** The catalogue record, the variable
+  dictionary and the loader come from the same declarations. Users can check
+  whether the variables fit their research question before applying for a data
+  permit, which can take months.
+- **Reproducible training data.** Every file has a SHA-256 checksum that is
+  verified on load (P22), and the dataset has a version. A model can name exactly
+  the data it was trained on.
+- **Known limitations up front.** The RAI fields (collection, biases, limitations)
+  and the data-use conditions (DUO/ODRL) travel with the data (P01, P23).
+
+**For traceability:** PROV-O provenance can be attached to the dataset, files,
+RecordSets and fields, and through annotations to individual values. It survives
+loading and re-serialisation (P01). What is missing is a convention that connects
+these pieces into a chain.
+
+### Four modules, in order of value for effort
+
+**1. Permit-linked lineage manifests.** When data leaves a secure processing
+environment, the environment writes a small Croissant file that records:
+
+- the source dataset, with its version and checksums (`prov:wasDerivedFrom`);
+- the data permit, as the generating activity (`prov:wasGeneratedBy`, with its
+  ODRL policy);
+- the checksums of the extracted files.
+
+A trained model cites this manifest. The result is a verifiable chain from source
+dataset to extract, permit and model. Two regulations call for this kind of
+evidence: the AI Act's data governance and technical documentation duties for
+high-risk AI, which covers most medical AI, and the EHDS transparency duties of
+health data access bodies about the permits they grant.
+
+Almost all parts exist. What is needed is a convention, a generator in the secure
+processing environment and a checker, plus fixes for P02 (dropped datatypes) and
+P03 (references back to the dataset crash).
+
+**2. Opt-out enforcement at load time.** Natural persons may opt out of secondary
+use (EHDS Article 71). With a subject key (C7) and an opt-out list referenced by
+version and checksum, the loader can exclude those patients automatically and
+record which list it applied. The opt-out then becomes enforceable and auditable
+without anyone having to remember to filter. Of the four modules, this one has the
+most direct benefit for patients.
+
+**3. Transparency for patients.** The lineage manifests can generate a public,
+aggregate view per dataset: for example, the EHRs of hospital Y were used by these
+projects, for these purposes, under these permits, with these published results.
+This is possible today.
+
+The individual level ("which projects used my record") is technically possible
+inside the access body through pseudonymous keys. It requires per-patient usage
+logs, though, which is a privacy decision rather than a technical one.
+
+**4. Quality signals before access.** Field-level statistics (completeness, value
+ranges, counts) can be computed automatically and stored as Croissant annotations.
+Data users then judge fitness for purpose without seeing the data, and the same
+numbers feed the data quality and utility label (EHDS Article 78).
+
+### What this changes
+
+Today Croissant **documents** data. With modules 1 and 2 it would also let anyone
+**verify** which data trained a model, under which permit, and that opted-out
+patients were excluded. Regulators, data users and patients can all check these
+claims.
+
+Two critical gaps come first. Module 2 needs subject keys (C7). And an audit trail
+cannot guarantee correctness while joins can silently return nulls (C1, C2).
+
 ## Limitations of this analysis
 
 - **Synthetic data.** The data is clinically shallow by design; it tests metadata
@@ -205,7 +336,7 @@ Suggested order of work for the BioCroissant group:
 ```bash
 cd ehds
 pip install -e ".[dev]"          # or: PYTHONPATH=. with mlcroissant, pyshacl, pydicom installed
-pytest                            # 41 tests
+pytest                            # 44 tests
 python -m croissant_ehds examples examples
 python -m croissant_ehds check examples/cohort/metadata.json
 python -m croissant_ehds export examples/cohort/metadata.json -o cohort.ttl
